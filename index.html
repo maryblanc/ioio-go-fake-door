@@ -1,1166 +1,819 @@
 <!DOCTYPE html>
+
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#071015" name="theme-color"/>
+<meta content="Słyszysz syrenę, ale nie widzisz pojazdu? ioio — ostrzeżenia o zbliżających się pojazdach uprzywilejowanych." name="description"/>
+<title>ioio — Słyszysz ioio, ale nie widzisz?</title>
+<link href="IOIO_AppIcon_1024x1024.png" rel="icon" type="image/png"/>
+<link href="IOIO_AppIcon_1024x1024.png" rel="apple-touch-icon"/>
+<style>
+    :root { color-scheme:dark; --bg:#050b10; --panel:#0b171e; --panel2:#0e2029; --text:#f2fbfd; --muted:#9bb0b9; --cyan:#47eaf0; --cyan2:#12b9cf; --line:rgba(155,215,229,.16); --r:24px; }
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6} body.modal-open{overflow:hidden} a{color:inherit} button,input{font:inherit} button{cursor:pointer} button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--cyan);outline-offset:4px} .wrap{width:min(1160px,calc(100% - 40px));margin:auto} .muted{color:var(--muted)} .eyebrow{font-size:.76rem;letter-spacing:.18em;font-weight:800;text-transform:uppercase;color:var(--cyan)}
+    header{position:sticky;top:0;z-index:20;background:rgba(5,11,16,.84);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)} .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 0}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-size:1.13rem;font-weight:850;letter-spacing:.02em}.brand img{width:43px;height:43px;border-radius:12px}.nav-links{display:flex;align-items:center;gap:25px}.nav-links a{text-decoration:none;color:#b7c8cf;font-size:.9rem}.nav-links a:hover{color:var(--cyan)}.btn{border:0;border-radius:14px;padding:15px 23px;background:linear-gradient(115deg,#4cf1ef,#28c6e1);color:#062127;font-weight:850;line-height:1.2;box-shadow:0 8px 35px rgba(21,224,227,.12);transition:transform .2s,box-shadow .2s;display:inline-flex;justify-content:center;align-items:center;gap:9px}.btn:hover{transform:translateY(-2px);box-shadow:0 11px 36px rgba(21,224,227,.23)}.btn.small{padding:12px 17px;font-size:.85rem}.btn.outline{background:transparent;color:var(--text);box-shadow:none;border:1px solid var(--line)}
+    .hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 77% 36%,rgba(22,194,211,.20),transparent 38%),radial-gradient(ellipse at 15% 10%,rgba(20,90,115,.15),transparent 38%)}.hero-inner{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:55px;padding:88px 0 96px}.hero h1{font-size:clamp(3rem,5.9vw,5.4rem);line-height:1.06;letter-spacing:-.055em;margin:14px 0 22px;max-width:690px}.glow{color:var(--cyan)}.hero-lead{color:#c0d0d6;font-size:1.17rem;max-width:560px;margin:0 0 24px}.benefits{padding:0;list-style:none;display:grid;gap:14px;margin:0 0 32px}.benefits li{display:flex;gap:12px;align-items:flex-start;font-size:.97rem;color:#dae7eb}.tick{flex:0 0 23px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;color:#031d22;background:#54e6e7;font-size:13px;font-weight:900;margin-top:2px}.subnote{color:#8ba7b2;font-size:.8rem;margin:13px 0 0}.device-area{display:grid;place-items:center;position:relative;min-height:560px}.device-area::before{content:"";position:absolute;width:430px;height:430px;max-width:100%;border-radius:50%;background:#0dc5d7;filter:blur(100px);opacity:.12}.phone{position:relative;width:min(322px,85%);padding:11px;border:2px solid #476572;border-radius:46px;background:#020509;box-shadow:0 28px 90px #000a,0 0 70px #24d8dc17;transform:rotate(5deg)}.phone-screen{height:596px;overflow:hidden;border-radius:35px;background:linear-gradient(155deg,#122a33,#071015 60%);padding:21px 17px}.phone-top{width:88px;height:20px;background:#020509;border-radius:20px;margin:-13px auto 24px}.screen-heading{font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:10px}.screen-heading img{width:30px;height:30px;border-radius:9px}.screen-sub{color:#8db0bb;font-size:.73rem;margin:5px 0 16px}.alert{padding:15px;border-radius:18px;background:#1a303a;border:1px solid #3ee8ef66}.alert-line{display:flex;align-items:center;gap:8px;font-size:.71rem;letter-spacing:.06em;text-transform:uppercase;color:#5aebee;font-weight:800}.alert strong{font-size:1.25rem;display:block;margin:5px 0 1px}.alert small{color:#c1d1d7}.radar{height:215px;display:grid;place-items:center;position:relative;margin:13px auto}.radar-ring{position:absolute;border:1px solid rgba(65,230,233,.2);border-radius:50%;width:175px;height:175px}.radar-ring:nth-child(2){width:122px;height:122px}.radar-ring:nth-child(3){width:68px;height:68px}.radar::before,.radar::after{content:"";position:absolute;background:#1c5f6d;width:1px;height:170px}.radar::after{transform:rotate(90deg)}.car{z-index:1;background:#48e2e7;color:#032026;border-radius:13px;padding:8px;font-size:24px;line-height:1}.ambulance{position:absolute;z-index:2;top:21px;left:44%;background:#f4666b;color:#fff;border-radius:100px;padding:7px 9px;font-size:19px;box-shadow:0 0 18px #f4666b70}.screen-action{border:1px solid #285360;background:#10232b;border-radius:14px;padding:13px;font-size:.84rem;text-align:center;color:#d3e7e8}.screen-bottom{text-align:center;font-size:.69rem;color:#7b9ba7;margin-top:18px}.floating{position:absolute;background:#10232b;border:1px solid #2a5965;border-radius:15px;padding:13px 17px;box-shadow:0 15px 35px #0008;font-weight:700;font-size:.82rem}.float-a{left:0;top:115px}.float-b{right:-6px;bottom:110px}
+    section.block{padding:94px 0} .section-head{max-width:780px;margin-bottom:36px}.section-head.center{margin-left:auto;margin-right:auto;text-align:center}.section-head h2{font-size:clamp(2rem,3.7vw,3.15rem);letter-spacing:-.035em;line-height:1.16;margin:10px 0 15px}.section-head p{font-size:1.06rem;color:var(--muted);margin:0}.problem{border-top:1px solid var(--line);background:#071117}.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.panel{background:linear-gradient(145deg,#10222b,#0a151b);border:1px solid var(--line);border-radius:var(--r);padding:32px}.panel h3{font-size:1.35rem;line-height:1.28;margin:0 0 15px}.panel p{color:#acc1c9;margin:0 0 13px}.panel ul{padding-left:20px;color:#c4d5da;line-height:1.85;margin-bottom:0}.problem-icon{font-size:2rem;margin-bottom:17px}.answer{background:linear-gradient(145deg,#0f333b,#0b1d26);border-color:#39d0d93c}.answer h3{color:#77f0ef}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.feature{padding:29px;border:1px solid var(--line);background:#0c1920;border-radius:22px}.feature .num{display:inline-grid;place-items:center;width:40px;height:40px;background:#2ce5e521;border:1px solid #2ce5e553;border-radius:12px;color:var(--cyan);font-weight:900}.feature h3{font-size:1.15rem;margin:19px 0 7px}.feature p{margin:0;color:var(--muted);font-size:.94rem}.center-cta{text-align:center;margin-top:35px}
+/* Identical, centered two-column store layout in both content sections */
+#korzysci .store-links, #emocje .pulse-card .store-links{display:grid;grid-template-columns:repeat(2,minmax(0,173px));justify-content:center;align-items:center;gap:16px;margin:24px auto 0;width:100%}
+#korzysci .store-badge, #emocje .pulse-card .store-badge{width:100%;height:49px;display:flex;align-items:center;justify-content:center}
+#korzysci .store-badge img, #emocje .pulse-card .store-badge img{width:100%;height:45px;max-width:100%;object-fit:contain}
+@media(max-width:420px){#korzysci .store-links, #emocje .pulse-card .store-links{grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px;gap:10px}}
+    .steps{background:linear-gradient(180deg,#071117,#081a22);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.step{border:1px solid var(--line);border-radius:24px;padding:23px;background:#0a181e}.step-screen{height:254px;position:relative;border-radius:18px;background:linear-gradient(150deg,#13303a,#071016);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;overflow:hidden}.step-screen .big{font-size:3.3rem}.step-screen .mini{font-size:.8rem;color:#b9d0d8}.step-screen .pill{background:#2ae9e825;border:1px solid #4cf1ef5b;color:#8bffff;padding:8px 14px;border-radius:12px;font-size:.8rem;font-weight:800}.step h3{margin:22px 0 5px}.step p{margin:0;color:var(--muted);font-size:.94rem}.disclaimer{font-size:.83rem;color:#93acb5;margin:23px 0 0;text-align:center}
+    .pulse{background:radial-gradient(circle at 80% 20%,#0f48535c,transparent 42%)}.pulse-card{max-width:820px;margin:auto;padding:40px;background:#0c1c24;border:1px solid var(--line);border-radius:30px;text-align:center}.heart{font-size:3.5rem;color:#fb777c;display:block;line-height:1.2}.pulse-number{font-size:2rem;font-weight:850;color:var(--cyan);margin:8px 0 0}.pulse input[type=range]{appearance:none;width:100%;background:linear-gradient(90deg,#46e6e8,#e5b35b,#f4777b);height:9px;border-radius:100px;outline:none;margin:26px 0 11px;cursor:pointer}.pulse input[type=range]::-webkit-slider-thumb{appearance:none;width:25px;height:25px;background:white;border:5px solid #42d6dc;border-radius:50%;box-shadow:0 0 0 5px #47eaf021}.pulse input[type=range]::-moz-range-thumb{width:17px;height:17px;background:white;border:5px solid #42d6dc;border-radius:50%}.scale{display:flex;justify-content:space-between;font-size:.8rem;color:#99b1ba}.pulse-response{min-height:67px;font-size:1.07rem;color:#d4e8ed;margin:25px 0 20px}.survey-info{font-size:.76rem;color:#809ca6}
+    .faq{background:#071117}.faq-list{max-width:850px;margin:0 auto}.faq-list details{border:1px solid var(--line);background:#0d1b22;border-radius:16px;margin-bottom:12px;padding:19px 23px}.faq-list summary{cursor:pointer;font-size:1rem;font-weight:750;list-style:none;display:flex;justify-content:space-between;gap:15px}.faq-list summary::-webkit-details-marker{display:none}.faq-list summary::after{content:"+";font-size:1.4rem;color:var(--cyan);line-height:1}.faq-list details[open] summary::after{content:"−"}.faq-list details p{color:#a9c0c8;margin:14px 0 3px;line-height:1.8}.closing{padding:72px 0;text-align:center;background:radial-gradient(ellipse at center,#10505b60,transparent 60%)}.closing h2{font-size:clamp(2rem,4vw,3rem);line-height:1.2;margin:0 0 14px}.closing p{color:#abc2cb;max-width:550px;margin:0 auto 27px}footer{border-top:1px solid var(--line);padding:38px 0 45px}.foot{display:flex;align-items:start;justify-content:space-between;gap:25px}.foot p{font-size:.87rem;color:#8fa7af;max-width:540px}.foot a{color:#80eced}.foot small{font-size:.75rem;color:#78919c}
+    .modal{display:none;position:fixed;inset:0;z-index:100;background:#02090bd9;backdrop-filter:blur(10px);padding:20px;align-items:center;justify-content:center}.modal.open{display:flex}.dialog{position:relative;background:#0c1c24;border:1px solid #3fd8df56;border-radius:26px;width:min(520px,100%);max-height:calc(100dvh - 36px);overflow-y:auto;padding:37px;box-shadow:0 30px 80px #000b}.close{position:absolute;right:17px;top:13px;background:transparent;border:0;color:#b3c7cf;font-size:1.65rem}.dialog h2{line-height:1.2;font-size:1.7rem;margin:11px 0}.dialog p{color:#b2c9d1;margin:0 0 21px}.dialog label.field{font-weight:700;display:block;font-size:.87rem;margin:14px 0 7px}.dialog input[type=email],.dialog input[type=text]{width:100%;padding:14px 15px;background:#061219;color:white;border:1px solid #3a5964;border-radius:12px}.dialog .check{display:flex;gap:10px;font-size:.84rem;color:#b5cbd2;align-items:flex-start;margin:18px 0}.check input{width:18px;height:18px;flex:0 0 auto;accent-color:#41dfe7;margin-top:3px}.dialog .btn{width:100%}.form-note{font-size:.77rem;margin:15px 0 0!important;color:#8baab3!important}.error{color:#ff9399!important;font-size:.84rem;margin:10px 0!important;min-height:20px}.success{text-align:center}.success-icon{font-size:2.6rem;color:var(--cyan)}
+    @media(max-width:900px){.hero-inner{gap:20px}.nav-links a{display:none}}@media(max-width:760px){.hero-inner{grid-template-columns:1fr;padding:60px 0 70px}.problem-grid,.steps-grid,.feature-grid{grid-template-columns:1fr}.feature-grid{gap:12px}section.block{padding:65px 0}.foot{flex-direction:column}.nav-links .btn{display:inline-flex}.pulse-card{padding:25px 20px}.panel{padding:25px}}@media(max-width:420px){.wrap{width:min(100% - 28px,1160px)}.brand span{font-size:1rem}.nav-links .btn{font-size:.73rem;padding:11px}.hero h1{font-size:2.85rem}.dialog{padding:27px 22px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>IOIO GO — Wcześniej wiesz. Masz więcej czasu na reakcję.</title>
-
-    <!-- Ikona IOIO w karcie przeglądarki -->
-    <link rel="icon" type="image/png" href="IOIO_AppIcon_1024x1024.png">
-
-    <!-- Ikona po dodaniu strony do ekranu iPhone'a -->
-    <link rel="apple-touch-icon" href="IOIO_AppIcon_1024x1024.png">
-
-    <style>
-
-        /* =========================
-           RESET
-           ========================= */
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family:
-                -apple-system,
-                BlinkMacSystemFont,
-                "Segoe UI",
-                Roboto,
-                Helvetica,
-                Arial,
-                sans-serif;
-
-            background:
-                radial-gradient(
-                    circle at top,
-                    rgba(0, 255, 255, 0.08),
-                    transparent 35%
-                ),
-                #050708;
-
-            color: white;
-            min-height: 100vh;
-        }
-
-        .container {
-            width: min(1100px, 92%);
-            margin: 0 auto;
-        }
+/* Stopka IOIO GO – jedna spójna sekcja */
+footer{padding:65px 0 25px;text-align:left;background:#071015;border-top:1px solid var(--line);color:#b6c9d0;font-size:.93rem}
+.footer-combined{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,.9fr);gap:55px;padding:0 0 36px;border-bottom:1px solid var(--line)}
+.footer-combined h3{color:#f2fbfd;font-size:1.15rem;line-height:1.35;margin:20px 0 12px}.footer-combined p{line-height:1.7;margin:0 0 12px;max-width:620px;color:#a9bec7}
+.footer-combined a:not(.brand){text-decoration:none;color:#73eaf0}.footer-combined a:not(.brand):hover{text-decoration:underline}
+.footer-about .brand{width:max-content}.footer-contact h3{margin-top:3px}.footer-contact .contact-link{display:block;font-size:1.05rem;font-weight:750;margin:11px 0;overflow-wrap:anywhere}.footer-contact .contact-alt{font-size:.83rem;color:#98abb5;margin-top:24px;overflow-wrap:anywhere}
+.footer-legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:20px;font-size:.77rem;color:#8199a3}
+@media(max-width:760px){.footer-combined{grid-template-columns:1fr;gap:18px}.footer-contact h3{margin-top:4px}footer{padding:48px 0 22px}}
 
 
-        /* =========================
-           NAVIGATION
-           ========================= */
 
-        nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-
-            padding: 28px 0;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-
-            font-size: 22px;
-            font-weight: 700;
-
-            letter-spacing: 0.5px;
-        }
-
-        .logo img {
-            width: 38px;
-            height: 38px;
-
-            border-radius: 10px;
-        }
+.store-links{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:15px}
+.store-badge{border:1px solid #344751;background:#000;border-radius:10px;cursor:pointer;padding:0;display:inline-flex;overflow:hidden;transition:transform .18s ease, border-color .18s}
+.store-badge:hover{transform:translateY(-2px);border-color:#42e3e7}
+.store-badge:focus-visible{outline:3px solid #47eaf0;outline-offset:3px}
+.store-badge img{display:block;object-fit:contain;width:auto;height:45px;max-width:173px}
+.problem-icon{font-size:.7rem;letter-spacing:.15em;font-weight:900;color:#65dce2;margin-bottom:18px}
+.meter-caption{letter-spacing:.2em;color:#61e5e7;font-size:.8rem;font-weight:800}
+.closing .store-links{justify-content:center;margin:18px auto 0}
+.closing .store-badge img{height:47px}
+@media(max-width:420px){.store-badge img{height:40px}.store-links{gap:9px}}
 
 
-        /* =========================
-           HERO
-           ========================= */
-
-        .hero {
-            text-align: center;
-
-            padding: 80px 0 70px;
-        }
-
-        .badge {
-            display: inline-block;
-
-            padding: 8px 14px;
-            margin-bottom: 24px;
-
-            border: 1px solid rgba(0, 255, 255, 0.35);
-            border-radius: 999px;
-
-            color: #00ffff;
-
-            font-size: 13px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-
-            background: rgba(0, 255, 255, 0.05);
-        }
-
-        h1 {
-            font-size: clamp(42px, 7vw, 76px);
-
-            line-height: 0.95;
-
-            margin-bottom: 28px;
-
-            letter-spacing: -2px;
-        }
-
-        h1 span {
-            color: #00ffff;
-        }
-
-        .hero p {
-            max-width: 650px;
-
-            margin: 0 auto 35px;
-
-            color: #a9b0b5;
-
-            font-size: 19px;
-            line-height: 1.6;
-        }
-
-        .primary-button {
-            border: none;
-
-            cursor: pointer;
-
-            padding: 17px 28px;
-
-            border-radius: 14px;
-
-            background: #00ffff;
-            color: #020505;
-
-            font-size: 16px;
-            font-weight: 700;
-
-            transition: 0.2s ease;
-        }
-
-        .primary-button:hover {
-            transform: translateY(-2px);
-
-            box-shadow:
-                0 10px 35px rgba(0, 255, 255, 0.2);
-        }
-
-        /* =========================
-   SUCCESS MESSAGE
-   ========================= */
-
-.success-message {
-    text-align: center;
-    padding: 10px 5px;
+/* Dopracowanie nagłówka i przycisków sklepów */
+header .nav { gap: 14px; }
+header .nav-links { gap: 18px; }
+header .nav-links .store-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 9px;
+  margin: 0;
+}
+header .store-badge {
+  height: 39px;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 7px;
+  border-radius: 9px;
+}
+header .store-badge img {
+  display: block;
+  width: auto;
+  height: 29px;
+  max-width: 126px;
+  object-fit: contain;
+}
+@media(max-width:900px) {
+  header .nav { gap: 10px; }
+  header .nav-links { gap: 8px; }
+  header .nav-links .store-links { gap: 7px; }
+  header .store-badge { height: 35px; padding: 0 5px; }
+  header .store-badge img { height: 25px; max-width: 110px; }
+}
+@media(max-width:420px) {
+  header .brand { gap: 7px; }
+  header .brand img { width: 36px; height: 36px; border-radius: 10px; }
+  header .brand span { font-size: .92rem; }
+  header .nav-links { gap: 5px; }
+  header .nav-links .store-links { gap: 5px; }
+  header .store-badge { height: 31px; padding: 0 3px; border-radius: 7px; }
+  header .store-badge img { height: 22px; max-width: 99px; }
 }
 
-.success-icon {
-    width: 64px;
-    height: 64px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    margin: 0 auto 20px;
-
-    border-radius: 18px;
-
-    background: rgba(0, 255, 255, 0.10);
-
-    color: #00ffff;
-
-    font-size: 30px;
+/* Jak działa: trzy krótkie etapy, bez powtarzania tej samej informacji */
+.steps-grid { gap: 16px; }
+.step { padding: 25px; border-radius: 20px; }
+.step-screen {
+  height: 150px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  padding: 22px;
+}
+.step-screen .big {
+  font-size: .72rem;
+  font-weight: 850;
+  letter-spacing: .14em;
+  color: #75e9ec;
+}
+.step-screen strong { font-size: 1.28rem; line-height: 1.2; }
+.step-screen .pill, .step-screen .mini { display: none; }
+.step h3 { margin: 17px 0 6px; font-size: 1.04rem; }
+.step p { font-size: .91rem; line-height: 1.65; }
+.step .step-screen::after {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 3px;
+  border-radius: 10px;
+  background: linear-gradient(90deg,var(--cyan),transparent);
+}
+@media(max-width:760px) {
+  .steps-grid { gap: 12px; }
+  .step { padding: 18px; }
+  .step-screen { height: 116px; padding: 18px; }
 }
 
-.success-message h2 {
-    margin-bottom: 12px;
+/* Sekcja samooceny: zostaje sama skala, bez zmiennych dopisków i przypisu */
+.pulse-response, .survey-info { display: none !important; }
+.pulse input[type=range] { margin-bottom: 15px; }
+.pulse-card { border-radius: 24px; }
+
+
+/* Wizualizacja IOIO na realistycznej mapie nawigacji (Google Maps + wczesny alert) */
+.ux-demo{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding:12px 0 10px;gap:0;position:relative}
+.ux-demo::before{content:"";position:absolute;inset:6% 8%;border-radius:50%;background:radial-gradient(circle,#15d5d8 0%,rgba(235,77,98,.26) 52%,transparent 74%);opacity:.16;filter:blur(78px);pointer-events:none}
+.ux-device{position:relative;z-index:1;width:min(368px,100%);padding:10px;border:1.5px solid #4d6c7a;border-radius:50px;background:linear-gradient(155deg,#1a262d 0%,#05090c 36%,#0c151a 100%);box-shadow:0 32px 90px rgba(0,0,0,.72),0 0 60px rgba(51,216,219,.1),inset 0 1px 1px rgba(255,255,255,.22),inset 0 -1px 2px rgba(0,0,0,.8);box-sizing:border-box;will-change:transform}
+.ux-device.is-vibrating{animation:uxHapticBuzz .85s ease-out 1}
+.ux-vibe-wave{position:absolute;top:98px;width:24px;height:84px;pointer-events:none;opacity:0;z-index:0}
+.ux-vibe-wave-l{left:-24px}
+.ux-vibe-wave-r{right:-24px}
+.ux-device.is-vibrating .ux-vibe-wave-l{animation:uxVibeWaveL .95s ease-out 1}
+.ux-device.is-vibrating .ux-vibe-wave-r{animation:uxVibeWaveR .95s ease-out 1}
+.ux-device::before,.ux-device::after{content:"";position:absolute;width:3px;border-radius:2px;background:#374f5b;pointer-events:none}
+.ux-device::before{left:-4px;top:118px;height:38px;box-shadow:0 48px 0 #374f5b}
+.ux-device::after{right:-4px;top:148px;height:62px}
+.ux-device-notch{position:absolute;z-index:9;top:17px;left:50%;transform:translateX(-50%);width:86px;height:22px;border-radius:14px;background:#030608;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);pointer-events:none}
+.ux-device-notch::after{content:"";position:absolute;right:8px;top:50%;transform:translateY(-50%);width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2f5578 0%,#0c1926 55%,#04080d 100%);box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.ux-device-body{height:652px;position:relative;border-radius:40px;overflow:hidden;background:#f1f3f4;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.ux-screen{position:absolute;inset:0;overflow:hidden}
+.ux-statusbar{position:absolute;z-index:7;top:12px;left:22px;right:20px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:750;letter-spacing:.01em;color:#1d2b33;pointer-events:none}
+.ux-sys-icons{display:inline-flex;align-items:center;gap:5px}
+
+@keyframes uxBeaconRed{0%,45%{opacity:1;filter:drop-shadow(0 0 5px #ff2e4c)}50%,95%{opacity:.18;filter:none}100%{opacity:1}}
+@keyframes uxBeaconBlue{0%,45%{opacity:.18;filter:none}50%,95%{opacity:1;filter:drop-shadow(0 0 5px #2e94ff)}100%{opacity:.18}}
+@keyframes uxIconGlow{0%,45%{box-shadow:0 0 14px rgba(255,59,92,.32),inset 0 0 10px rgba(255,59,92,.14)}50%,95%{box-shadow:0 0 14px rgba(46,148,255,.3),inset 0 0 10px rgba(46,148,255,.14)}100%{box-shadow:0 0 14px rgba(255,59,92,.32),inset 0 0 10px rgba(255,59,92,.14)}}
+@keyframes uxFlowUp{from{stroke-dashoffset:26}to{stroke-dashoffset:0}}
+@keyframes uxPulseRing{0%{transform:scale(.78);opacity:.65}75%{transform:scale(1.75);opacity:0}100%{transform:scale(1.75);opacity:0}}
+@keyframes uxHapticBuzz{0%,100%{transform:translate3d(0,0,0)}7%{transform:translate3d(-3px,0,0) rotate(-.35deg)}14%{transform:translate3d(3px,0,0) rotate(.35deg)}21%{transform:translate3d(-2.5px,0,0) rotate(-.25deg)}28%{transform:translate3d(2px,0,0) rotate(.2deg)}35%,48%{transform:translate3d(0,0,0)}55%{transform:translate3d(-3px,0,0) rotate(-.35deg)}62%{transform:translate3d(3px,0,0) rotate(.35deg)}69%{transform:translate3d(-2px,0,0) rotate(-.2deg)}76%{transform:translate3d(1.5px,0,0)}84%{transform:translate3d(0,0,0)}}
+@keyframes uxVibeWaveL{0%{opacity:0;transform:translateX(8px) scale(.86)}20%{opacity:.95;transform:translateX(0) scale(1)}50%{opacity:.45;transform:translateX(-3px) scale(1.04)}66%{opacity:.95;transform:translateX(-1px) scale(1.02)}100%{opacity:0;transform:translateX(-10px) scale(1.12)}}
+@keyframes uxVibeWaveR{0%{opacity:0;transform:translateX(-8px) scale(.86)}20%{opacity:.95;transform:translateX(0) scale(1)}50%{opacity:.45;transform:translateX(3px) scale(1.04)}66%{opacity:.95;transform:translateX(1px) scale(1.02)}100%{opacity:0;transform:translateX(10px) scale(1.12)}}
+@keyframes uxAlertFlash{0%{box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 0 0 rgba(255,77,106,.75)}45%{box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 0 11px rgba(255,77,106,0)}70%{box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 0 0 rgba(255,77,106,.55)}100%{box-shadow:0 18px 40px rgba(0,0,0,.52),0 0 0 3px rgba(255,77,106,.2)}}
+
+.ux-beacon-red{animation:uxBeaconRed .85s linear infinite}
+.ux-beacon-blue{animation:uxBeaconBlue .85s linear infinite}
+.ux-flow-line{stroke-dasharray:6 7;animation:uxFlowUp .75s linear infinite}
+.ux-pulse-ring{transform-origin:center;transform-box:fill-box;animation:uxPulseRing 1.9s ease-out infinite}
+
+.ux-street-map{width:100%;height:100%;display:block}
+.ux-gmaps-nav{position:absolute;z-index:5;top:40px;left:11px;right:11px;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:16px;background:linear-gradient(180deg,#0f7b4f,#0b6b43);color:#ffffff;box-shadow:0 6px 18px rgba(8,44,29,.28)}
+.ux-gmaps-turn{width:28px;height:28px;flex:none;display:grid;place-items:center}
+.ux-gmaps-nav-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ux-gmaps-nav-copy strong{font-size:.98rem;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.ux-gmaps-nav-copy small{font-size:.71rem;line-height:1.2;color:#d6f5e8;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ux-gmaps-lanes{display:inline-flex;align-items:center;gap:3px;padding:3px 7px;border-radius:8px;background:rgba(0,0,0,.2);color:rgba(255,255,255,.55);font-size:11px;font-weight:800;line-height:1;flex:none}
+.ux-gmaps-lanes .active{color:#ffffff}
+
+.ux-map-alert{position:absolute;z-index:6;top:101px;left:10px;right:10px;display:flex;align-items:center;gap:10px;padding:12px 12px 14px 11px;border-radius:19px;background:linear-gradient(155deg,rgba(14,29,39,.985),rgba(7,17,24,.985));border:2px solid #ff4d6a;border-left:5px solid #ff3b5c;box-shadow:0 18px 40px rgba(0,0,0,.52),0 0 0 3px rgba(255,77,106,.2),inset 0 1px 0 rgba(255,255,255,.14);color:#f4fcfd;backdrop-filter:blur(14px);overflow:hidden;opacity:1;transform:translateY(0) scale(1);transition:opacity .42s ease,transform .42s cubic-bezier(.22,1,.36,1),background .45s ease,border-color .45s ease,box-shadow .45s ease}
+.ux-map-alert.is-hidden{opacity:0;transform:translateY(-14px) scale(.97);pointer-events:none}
+.ux-map-alert.is-arriving{animation:uxAlertFlash .95s ease-out 1}
+.ux-map-alert.is-clear{background:linear-gradient(155deg,rgba(8,37,30,.985),rgba(6,24,20,.985));border-color:#34d399;border-left-color:#22c55e;box-shadow:0 18px 38px rgba(4,28,22,.48),0 0 0 3px rgba(52,211,153,.2),inset 0 1px 0 rgba(167,243,208,.18)}
+.ux-map-progress{position:absolute;left:0;right:0;bottom:0;height:3.5px;background:rgba(255,255,255,.1);transition:opacity .35s ease}
+.ux-map-alert.is-clear .ux-map-progress{opacity:0}
+.ux-map-progress-fill{height:100%;width:12%;background:linear-gradient(90deg,#47eaf0,#ff4d6a);border-radius:0 3px 3px 0}
+.ux-map-icon-wrap{width:48px;height:48px;flex:none;border-radius:14px;background:rgba(255,68,96,.18);border:1.5px solid rgba(255,95,115,.5);display:grid;place-items:center;animation:uxIconGlow .85s linear infinite;transition:background .4s ease,border-color .4s ease,box-shadow .4s ease}
+.ux-map-alert.is-clear .ux-map-icon-wrap{background:rgba(52,211,153,.18);border-color:rgba(52,211,153,.55);animation:none;box-shadow:0 0 18px rgba(52,211,153,.26)}
+.ux-map-icon-wrap svg{width:40px;height:auto;display:block}
+.ux-map-icon-check{display:none!important;width:25px!important;height:25px!important;color:#34d399}
+.ux-map-alert.is-clear .ux-map-icon-amb{display:none!important}
+.ux-map-alert.is-clear .ux-map-icon-check{display:block!important}
+.ux-map-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ux-map-kicker{display:inline-flex;align-items:center;gap:5px;font-size:.61rem;letter-spacing:.08em;font-weight:850;color:#ffb0bd;text-transform:uppercase;transition:color .4s ease}
+.ux-map-alert.is-clear .ux-map-kicker{color:#6ee7b7}
+.ux-map-kicker img{width:15px;height:15px;border-radius:4px;display:block;flex:none}
+.ux-live-dot{width:7px;height:7px;border-radius:50%;background:#ff4462;box-shadow:0 0 9px #ff4462;flex:none;transition:background .4s ease,box-shadow .4s ease}
+.ux-map-alert.is-clear .ux-live-dot{background:#34d399;box-shadow:0 0 9px #34d399}
+.ux-map-copy strong{font-size:1.08rem;line-height:1.12;font-weight:850;color:#ffffff;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ux-map-eta{font-size:.76rem;color:#ddf4f9;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .4s ease}
+.ux-map-alert.is-clear .ux-map-eta{color:#a7f3d0}
+.ux-map-dist{flex:none;padding:6px 10px;border-radius:13px;background:rgba(255,68,96,.16);border:1px solid rgba(255,95,118,.38);display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:62px;transition:background .4s ease,border-color .4s ease}
+.ux-map-alert.is-clear .ux-map-dist{background:transparent;border-color:transparent;padding:0 2px;min-width:36px}
+.ux-map-dist strong{font-size:1.96rem;line-height:.95;font-weight:900;letter-spacing:-.05em;color:#ffffff;font-variant-numeric:tabular-nums}
+.ux-map-dist span{font-size:.72rem;font-weight:800;color:#ff94a5;margin-top:2px;letter-spacing:.02em}
+.ux-map-clear-badge{display:none;width:32px;height:32px;border-radius:50%;background:rgba(52,211,153,.22);border:1.5px solid #34d399;color:#6ee7b7;place-items:center;font-size:16px;font-weight:900}
+.ux-map-alert.is-clear .ux-map-dist strong,.ux-map-alert.is-clear .ux-map-dist span{display:none}
+.ux-map-alert.is-clear .ux-map-clear-badge{display:grid}
+
+.ux-speed-limit{position:absolute;z-index:4;left:12px;bottom:84px;width:34px;height:34px;border-radius:50%;background:#ffffff;border:3.2px solid #d93025;box-shadow:0 4px 12px rgba(10,30,42,.2);display:grid;place-items:center;color:#11181c;font-size:12px;font-weight:900;letter-spacing:-.04em;pointer-events:none}
+.ux-gmaps-fab-stack{position:absolute;z-index:4;right:12px;bottom:84px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.ux-gmaps-fab{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.96);border:1px solid #d4dde0;box-shadow:0 4px 12px rgba(10,30,42,.18);display:grid;place-items:center;color:#3c4043}
+
+.ux-gmaps-bar{position:absolute;z-index:4;left:11px;right:11px;bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:22px;background:rgba(255,255,255,.98);border:1px solid #d7dfe2;box-shadow:0 8px 24px rgba(10,30,42,.18);color:#172b35}
+.ux-gmaps-btn{width:34px;height:34px;border-radius:50%;background:#f1f3f4;color:#3c4043;display:grid;place-items:center;flex:none}
+.ux-gmaps-eta{display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center}
+.ux-gmaps-eta strong{font-size:1.08rem;line-height:1.1;color:#188038;font-weight:850;letter-spacing:-.01em}
+.ux-gmaps-eta small{font-size:.73rem;color:#5f6368;font-weight:600;font-variant-numeric:tabular-nums}
+
+.ux-device-home{position:absolute;z-index:8;bottom:7px;left:50%;transform:translateX(-50%);height:4px;width:92px;background:#2f434c;border-radius:4px;opacity:.42;pointer-events:none}
+.ux-demo-note{font-size:.74rem;text-align:center;line-height:1.4;color:#93b0bd;margin:13px 0 0}
+
+@media(max-width:760px){.ux-demo{padding:24px 0 0}.ux-device{width:min(365px,100%)}}
+@media(max-width:420px){
+  .ux-device{width:min(328px,100%);padding:8px;border-radius:43px}
+  .ux-vibe-wave{display:none}
+  .ux-device-notch{top:14px;width:74px;height:18px}
+  .ux-device-body{height:604px;border-radius:35px}
+  .ux-statusbar{top:10px;left:18px;right:16px}
+  .ux-gmaps-nav{top:34px;left:9px;right:9px;padding:8px 10px}
+  .ux-map-alert{top:94px;left:8px;right:8px;padding:10px 9px 12px;gap:8px}
+  .ux-map-icon-wrap{width:42px;height:42px}
+  .ux-map-icon-wrap svg{width:35px}
+  .ux-map-copy strong{font-size:.96rem}
+  .ux-map-eta{font-size:.69rem}
+  .ux-map-dist{padding:5px 8px;min-width:54px}
+  .ux-map-dist strong{font-size:1.68rem}
+  .ux-speed-limit{left:10px;bottom:78px;width:30px;height:30px;font-size:11px;border-width:2.8px}
+  .ux-gmaps-fab-stack{right:10px;bottom:78px}
+  .ux-gmaps-bar{left:9px;right:9px;bottom:16px;padding:9px 11px}
 }
-
-.success-message p {
-    color: #858d92;
-
-    line-height: 1.6;
-
-    margin-bottom: 25px;
-}
-
-
-        /* =========================
-           PRODUCT FORM
-           ========================= */
-
-        .section {
-            padding: 55px 0;
-        }
-
-        .section-title {
-            text-align: center;
-
-            margin-bottom: 35px;
-        }
-
-        .section-title h2 {
-            font-size: 32px;
-
-            margin-bottom: 10px;
-        }
-
-        .section-title p {
-            color: #858d92;
-        }
-
-        .options {
-            display: grid;
-
-            grid-template-columns: repeat(4, 1fr);
-
-            gap: 16px;
-        }
-
-        .option {
-            cursor: pointer;
-
-            padding: 25px 20px;
-
-            border:
-                1px solid rgba(255, 255, 255, 0.08);
-
-            border-radius: 18px;
-
-            background:
-                rgba(255, 255, 255, 0.04);
-
-            transition: 0.2s ease;
-        }
-
-        .option:hover {
-            border-color:
-                rgba(0, 255, 255, 0.35);
-
-            transform: translateY(-2px);
-        }
-
-        .option.selected {
-            border-color: #00ffff;
-
-            background:
-                rgba(0, 255, 255, 0.08);
-        }
-
-        .option-icon {
-            font-size: 30px;
-
-            margin-bottom: 15px;
-        }
-
-        .option h3 {
-            margin-bottom: 7px;
-
-            font-size: 17px;
-        }
-
-        .option p {
-            color: #858d92;
-
-            font-size: 13px;
-            line-height: 1.5;
-        }
-
-
-        /* =========================
-           DRIVING SCENARIO
-           ========================= */
-
-        .scenario {
-            max-width: 650px;
-
-            margin: 0 auto;
-
-            padding: 30px;
-
-            border-radius: 22px;
-
-            background:
-                rgba(255, 255, 255, 0.05);
-
-            border:
-                1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .scenario-card {
-            padding: 25px;
-
-            border-radius: 18px;
-
-            background: #070b0d;
-
-            border:
-                1px solid rgba(255, 70, 70, 0.45);
-
-            margin-bottom: 28px;
-        }
-
-        .alert-label {
-            color: #ff5757;
-
-            font-size: 13px;
-            font-weight: 700;
-
-            letter-spacing: 0.8px;
-
-            margin-bottom: 8px;
-        }
-
-        .scenario-card h3 {
-            font-size: 30px;
-
-            margin-bottom: 12px;
-        }
-
-        .scenario-card p {
-            color: #9ba4a9;
-
-            font-size: 16px;
-        }
-
-        .reaction-title {
-            font-size: 15px;
-            font-weight: 700;
-
-            margin-bottom: 12px;
-        }
-
-        .reaction-grid {
-            display: grid;
-
-            grid-template-columns: 1fr 1fr;
-
-            gap: 10px;
-        }
-
-        .reaction {
-            padding: 13px 15px;
-
-            border:
-                1px solid rgba(255, 255, 255, 0.1);
-
-            border-radius: 12px;
-
-            background:
-                rgba(255, 255, 255, 0.02);
-
-            color: white;
-
-            cursor: pointer;
-
-            font-size: 14px;
-
-            transition: 0.2s ease;
-        }
-
-        .reaction:hover {
-            border-color:
-                rgba(0, 255, 255, 0.4);
-
-            background:
-                rgba(0, 255, 255, 0.04);
-        }
-
-        .reaction.selected {
-            border-color: #00ffff;
-
-            background: rgba(0, 255, 255, 0.08);
-
-            color: #00ffff;
-        }
-
-
-
-        /* =========================
-           FOOTER
-           ========================= */
-
-        footer {
-            text-align: center;
-
-            padding: 60px 0 35px;
-
-            color: #555e63;
-
-            font-size: 13px;
-        }
-
-
-        /* =========================
-           MODAL
-           ========================= */
-
-        .modal {
-            position: fixed;
-
-            inset: 0;
-
-            display: none;
-
-            align-items: center;
-            justify-content: center;
-
-            padding: 20px;
-
-            background:
-                rgba(0, 0, 0, 0.75);
-
-            backdrop-filter: blur(8px);
-
-            z-index: 100;
-        }
-
-        .modal.active {
-            display: flex;
-        }
-
-        .modal-content {
-            width: min(500px, 100%);
-
-            padding: 35px;
-
-            border-radius: 24px;
-
-            background: #0b1012;
-
-            border:
-                1px solid rgba(0, 255, 255, 0.18);
-        }
-
-        .modal-content h2 {
-            margin-bottom: 12px;
-        }
-
-        .modal-content > p {
-            color: #858d92;
-
-            line-height: 1.6;
-
-            margin-bottom: 25px;
-        }
-
-        input {
-            width: 100%;
-
-            padding: 15px;
-
-            margin-bottom: 12px;
-
-            border-radius: 12px;
-
-            border:
-                1px solid rgba(255, 255, 255, 0.1);
-
-            background: #11181a;
-
-            color: white;
-
-            font-size: 15px;
-        }
-
-        input:focus {
-            outline: none;
-
-            border-color: #00ffff;
-        }
-
-        .modal-buttons {
-            display: flex;
-
-            gap: 10px;
-
-            margin-top: 8px;
-        }
-
-        .secondary-button {
-            flex: 1;
-
-            padding: 15px;
-
-            border-radius: 12px;
-
-            border:
-                1px solid rgba(255, 255, 255, 0.1);
-
-            background: transparent;
-
-            color: white;
-
-            cursor: pointer;
-        }
-
-        .modal-buttons .primary-button {
-            flex: 2;
-        }
-
-
-        /* =========================
-           RESPONSIVE
-           ========================= */
-
-        @media (max-width: 800px) {
-
-            .options {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .hero {
-                padding-top: 50px;
-            }
-        }
-
-        @media (max-width: 500px) {
-
-            .options {
-                grid-template-columns: 1fr;
-            }
-
-            .reaction-grid {
-                grid-template-columns: 1fr;
-            }
-
-            h1 {
-                letter-spacing: -1px;
-            }
-
-            .hero p {
-                font-size: 17px;
-            }
-
-            .modal-content {
-                padding: 25px;
-            }
-        }
-
-    </style>
+@media(prefers-reduced-motion:reduce){.ux-demo *{animation:none!important;transition:none!important}}
+</style>
 </head>
-
-
 <body>
-
-<div class="container">
-
-
-    <!-- =========================
-         NAVIGATION
-         ========================= -->
-
-    <nav>
-
-        <div class="logo">
-
-            <img
-                src="IOIO_AppIcon_1024x1024.png"
-                alt="IOIO"
-            >
-
-            <span>IOIO GO</span>
-
-        </div>
-
-    </nav>
-
-
-    <!-- =========================
-         HERO
-         ========================= -->
-
-    <section class="hero">
-
-        <div class="badge">
-            Wczesne ostrzeganie dla kierowców
-        </div>
-
-        <h1>
-            Wiesz wcześniej.<br>
-            <span>Masz więcej czasu na reakcję.</span>
-        </h1>
-
-        <p>
-            IOIO GO to system, który wykrywa zbliżające się
-            pojazdy uprzywilejowane i ostrzega kierowcę,
-            zanim znajdą się bezpośrednio w jego pobliżu.
-        </p>
-
-        <button
-            class="primary-button"
-            onclick="openModal()"
-        >
-            CHCĘ PRZETESTOWAĆ IOIO GO
-        </button>
-
-    </section>
-
-
-    <!-- =========================
-         PRODUCT FORM
-         ========================= -->
-
-    <section class="section">
-
-        <div class="section-title">
-
-            <h2>
-                W jakiej formie widzisz IOIO GO?
-            </h2>
-
-            <p>
-                Wybierz rozwiązanie, które najlepiej pasowałoby
-                do Twojego samochodu.
-            </p>
-
-        </div>
-
-
-        <div class="options">
-
-
-            <div
-                class="option"
-                onclick="selectOption(this, 'Telefon')"
-            >
-
-                <div class="option-icon">
-                    📱
-                </div>
-
-                <h3>
-                    Telefon
-                </h3>
-
-                <p>
-                    Aplikacja na smartfonie.
-                </p>
-
-            </div>
-
-
-            <div
-                class="option"
-                onclick="selectOption(this, 'CarPlay / Android Auto')"
-            >
-
-                <div class="option-icon">
-                    🚗
-                </div>
-
-                <h3>
-                    CarPlay / Android Auto
-                </h3>
-
-                <p>
-                    Informacja bezpośrednio na ekranie samochodu.
-                </p>
-
-            </div>
-
-
-            <div
-                class="option"
-                onclick="selectOption(this, 'Wbudowane w samochód')"
-            >
-
-                <div class="option-icon">
-                    🚘
-                </div>
-
-                <h3>
-                    Wbudowane w samochód
-                </h3>
-
-                <p>
-                    Funkcja zintegrowana z systemem pojazdu.
-                </p>
-
-            </div>
-
-
-            <div
-                class="option"
-                onclick="selectOption(this, 'Osobne urządzenie')"
-            >
-
-                <div class="option-icon">
-                    📡
-                </div>
-
-                <h3>
-                    Osobne urządzenie
-                </h3>
-
-                <p>
-                    Dedykowane urządzenie zamontowane w samochodzie.
-                </p>
-
-            </div>
-
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         DRIVING SCENARIO
-         ========================= -->
-
-    <section class="section">
-
-        <div class="section-title">
-
-            <h2>
-                Wyobraź sobie, że prowadzisz samochód.
-            </h2>
-
-            <p>
-                Jak zareagujesz, gdy IOIO GO ostrzeże Cię o nadjeżdżającym pojeździe?
-            </p>
-
-        </div>
-
-
-        <div class="scenario">
-
-
-            <div class="scenario-card">
-
-                <div class="alert-label">
-                    🚨 POJAZD UPRZYWILEJOWANY
-                </div>
-
-                <h3>
-                    Zbliża się
-                </h3>
-
-                <p>
-                    Około 300 m za Tobą
-                </p>
-
-            </div>
-
-
-            <div class="reaction-title">
-                Co robisz?
-            </div>
-
-
-            <div class="reaction-grid">
-
-                <button
-                    class="reaction"
-                    onclick="selectReaction(this, 'Zwalniam')"
-                >
-                    Zwalniam
-                </button>
-
-                <button
-                    class="reaction"
-                    onclick="selectReaction(this, 'Sprawdzam lusterka')"
-                >
-                    Sprawdzam lusterka
-                </button>
-
-                <button
-                    class="reaction"
-                    onclick="selectReaction(this, 'Przygotowuję się do zjechania')"
-                >
-                    Przygotowuję się do zjechania
-                </button>
-
-                <button
-                    class="reaction"
-                    onclick="selectReaction(this, 'Coś innego')"
-                >
-                    Coś innego
-                </button>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    
-
-
-    <!-- =========================
-         FOOTER
-         ========================= -->
-
-    <footer>
-
-        IOIO GO • Wczesny prototyp • Eksperyment badawczy
-
-    </footer>
-
+<header><div class="wrap nav"><a class="brand" href="#start"><img alt="Logo ioio" src="IOIO_AppIcon_1024x1024.png"/><span>ioio</span></a><div class="nav-links"><a href="#problem">Problem</a><a href="#jak-dziala">Jak to działa</a><a href="#faq">FAQ</a><div aria-label="Wybierz sklep z aplikacjami" class="store-links"><button aria-label="Pobierz z App Store" class="store-badge" data-download="header" type="button"><img alt="Pobierz z App Store" src="Pobierz-z-App-Store.png"/></button><button aria-label="Pobierz z Google Play" class="store-badge" data-download="header" type="button"><img alt="Pobierz z Google Play" src="android-download.png"/></button></div></div></div></header>
+<main>
+<section class="hero" id="start"><div class="wrap hero-inner"><div><div class="eyebrow">Ostrzeżenia o pojazdach uprzywilejowanych</div><h1>Słyszysz <span class="glow">ioio, ale nie widzisz?</span></h1><p class="hero-lead">ioio ostrzega Cię o zbliżających się karetkach, pojazdach policji i straży pożarnej jadących na sygnałach. Wiesz, skąd nadjeżdżają i ile masz czasu na bezpieczną reakcję.</p><ul class="benefits"><li><span class="tick">✓</span><span><strong>Mniej stresu</strong>, gdy słyszysz syrenę.</span></li><li><span class="tick">✓</span><span><strong>Więcej czasu</strong> na bezpieczne ustąpienie drogi.</span></li><li><span class="tick">✓</span><span><strong>Mniejsze ryzyko</strong> kolizji i uszkodzenia samochodu.</span></li></ul><div aria-label="Wybierz sklep z aplikacjami" class="store-links"><button aria-label="Pobierz z App Store" class="store-badge" data-download="hero" type="button"><img alt="Pobierz z App Store" src="Pobierz-z-App-Store.png"/></button><button aria-label="Pobierz z Google Play" class="store-badge" data-download="hero" type="button"><img alt="Pobierz z Google Play" src="android-download.png"/></button></div></div>
+<div aria-label="Wizualizacja wczesnego alertu ioio na mapie nawigacji: zbliżająca się karetka za kierowcą" class="device-area ux-demo">
+<div class="ux-device" id="uxDevice">
+<svg aria-hidden="true" class="ux-vibe-wave ux-vibe-wave-l" viewBox="0 0 24 84" fill="none">
+  <path d="M19 16C12 28 12 56 19 68" stroke="#ff5c77" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M11 8C3 24 3 60 11 76" stroke="#47eaf0" stroke-width="2.2" stroke-linecap="round" opacity=".82"/>
+</svg>
+<svg aria-hidden="true" class="ux-vibe-wave ux-vibe-wave-r" viewBox="0 0 24 84" fill="none">
+  <path d="M5 16C12 28 12 56 5 68" stroke="#ff5c77" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M13 8C21 24 21 60 13 76" stroke="#47eaf0" stroke-width="2.2" stroke-linecap="round" opacity=".82"/>
+</svg>
+<div aria-hidden="true" class="ux-device-notch"></div>
+<div class="ux-device-body">
+<div class="ux-screen ux-map-screen">
+<svg aria-hidden="true" class="ux-street-map" preserveAspectRatio="xMidYMid slice" viewBox="0 0 320 620" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="uxHeadingCone" x1="0" x2="0" y1="1" y2="0">
+      <stop offset="0%" stop-color="#1a73e8" stop-opacity=".36"/>
+      <stop offset="100%" stop-color="#1a73e8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="uxAmbBeam" x1="0" x2="0" y1="1" y2="0">
+      <stop offset="0%" stop-color="#ff3b5c" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#ff3b5c" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="uxSoftShadow" x="-35%" y="-35%" width="170%" height="170%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.8" flood-color="#0b2230" flood-opacity=".26"/>
+    </filter>
+  </defs>
+
+  <!-- 1. Tło mapy (paleta Google Maps) -->
+  <rect width="320" height="620" fill="#f1f3f4"/>
+
+  <!-- 2. Parki i tereny zielone (Park Marcinkowskiego + skwer) -->
+  <g>
+    <path d="M-14 118H122V222H-14Z" fill="#ceead6"/>
+    <path d="M-4 218C22 192 52 184 92 146M28 124C44 152 58 170 86 218" fill="none" stroke="#e6f4ea" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="24" cy="166" r="10" fill="#bce2c6"/>
+    <circle cx="88" cy="186" r="12" fill="#bce2c6"/>
+    <circle cx="54" cy="144" r="9" fill="#bce2c6"/>
+    <rect x="200" y="466" width="54" height="84" rx="8" fill="#ceead6"/>
+    <path d="M206 540C220 518 234 500 248 476" fill="none" stroke="#e6f4ea" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- 3. Obrysy zabudowy z delikatnym cieniem 2.5D -->
+  <g fill="#dfe3e7">
+    <path d="M14 270H56V322H14Z M66 270H118V300H94V322H66Z M14 362H118V394H58V414H14Z M202 152H264V218H236V188H202Z M202 270H258V330H202Z M202 344H255V414H202Z M76 468H120V542H76Z M-6 468H44V536H-6Z"/>
+  </g>
+  <g fill="#e8eaed" stroke="#dadce0" stroke-width="1" stroke-linejoin="round">
+    <path d="M12 268H54V320H12Z"/>
+    <path d="M64 268H116V298H92V320H64Z"/>
+    <path d="M12 360H116V392H56V412H12Z"/>
+    <path d="M200 150H262V216H234V186H200Z"/>
+    <path d="M200 268H256V328H200Z"/>
+    <path d="M200 342H253V412H200Z"/>
+    <path d="M74 466H118V540H74Z"/>
+    <path d="M-8 466H42V534H-8Z"/>
+  </g>
+
+  <!-- 4. Obramowania WSZYSTKICH dróg pod spodem (gwarantuje idealne łączenie skrzyżowań) -->
+  <g fill="none" stroke="#d2d7dc" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M288 -20L280 242L270 440L264 640" stroke-width="18"/>
+    <path d="M64 440L44 640" stroke-width="18"/>
+    <path d="M-20 342H160" stroke-width="20"/>
+    <path d="M-20 242H340" stroke-width="30"/>
+    <path d="M-20 440H340" stroke-width="32"/>
+    <path d="M160 -20V640" stroke-width="60"/>
+  </g>
+
+  <!-- 5. Nawierzchnie WSZYSTKICH dróg na wierzchu (brak sztucznych szwów na skrzyżowaniach) -->
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M288 -20L280 242L270 440L264 640" stroke-width="13"/>
+    <path d="M64 440L44 640" stroke-width="13"/>
+    <path d="M-20 342H160" stroke-width="15"/>
+    <path d="M-20 242H340" stroke-width="24"/>
+    <path d="M-20 440H340" stroke-width="26"/>
+    <path d="M160 -20V640" stroke-width="54"/>
+  </g>
+
+  <!-- 6. Oznakowanie poziome (tylko między skrzyżowaniami) i przejścia dla pieszych -->
+  <g fill="none" stroke="#e2e6ea">
+    <path d="M160 -10V218 M160 266V414 M160 466V630" stroke-dasharray="8 8" stroke-width="1.8"/>
+    <path d="M138 223H182 M138 261H182 M138 420H182 M138 460H182" stroke-dasharray="3.5 3.5" stroke-width="2.4"/>
+  </g>
+
+  <!-- 7. Natężenie ruchu jak w nawigacji Google Maps: wyłącznie wzdłuż głównej trasy -->
+  <g fill="none" stroke-linecap="round" stroke-width="3.6">
+    <path d="M181 300V382" stroke="#fbbc04"/>
+    <path d="M181 382V630" stroke="#34a853"/>
+  </g>
+
+  <!-- Aktywna niebieska trasa nawigacji przed kierowcą (skracana płynnie w miarę jazdy) -->
+  <line id="uxRouteCasing" x1="174" y1="385" x2="174" y2="-10" stroke="#1967d2" stroke-linecap="round" stroke-width="11.5"/>
+  <line id="uxRouteFill" x1="174" y1="385" x2="174" y2="-10" stroke="#4285f4" stroke-linecap="round" stroke-width="7.5"/>
+  <path d="M174 268V248" stroke="#fbbc04" stroke-linecap="round" stroke-width="4.2"/>
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".88" stroke-width="1.5">
+    <path d="M171 224L174 219.5L177 224"/>
+    <path d="M171 198L174 193.5L177 198"/>
+  </g>
+
+  <!-- 8. Realne nazwy ulic i parku (Poznań, al. Niepodległości) -->
+  <text x="12" y="213" fill="#2e7d47" font-family="Inter,Arial,sans-serif" font-size="7.6" font-weight="750" style="paint-order:stroke;stroke:#ceead6;stroke-width:2.5px">Park Marcinkowskiego</text>
+  <g fill="#5f6368" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" style="paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round">
+    <text x="10" y="245">ul. Powstańców Wlkp.</text>
+    <text x="16" y="345">ul. Taylora</text>
+    <text x="10" y="443">ul. Królowej Jadwigi</text>
+    <text transform="translate(148 390) rotate(-90)" text-anchor="middle">al. Niepodległości</text>
+  </g>
+
+  <!-- 9. Korytarz zbliżania między karetką a kierowcą (pojawia się z alertem i znika przy minięciu) -->
+  <g id="uxCorridorGroup" opacity="0">
+    <line id="uxCorridorGlowLine" x1="174" y1="522" x2="174" y2="390" stroke="#ff3b5c" stroke-linecap="round" stroke-opacity=".18" stroke-width="10"/>
+    <line id="uxCorridorFlowLine" class="ux-flow-line" x1="174" y1="522" x2="174" y2="390" stroke="#ff4e68" stroke-linecap="round" stroke-width="2.5"/>
+  </g>
+
+  <!-- Pozycja kierowcy (etykieta TY pojawia się dopiero wraz z alertem karetki) -->
+  <g id="uxDriverGroup" transform="translate(174 385)">
+    <path d="M-20 -32L0 0L20 -32Z" fill="url(#uxHeadingCone)"/>
+    <g filter="url(#uxSoftShadow)">
+      <circle cx="0" cy="0" r="12.5" fill="#ffffff"/>
+      <path d="M0 -8L6.5 6.5L0 3.4L-6.5 6.5Z" fill="#1a73e8" stroke="#1557b0" stroke-linejoin="round" stroke-width="1.1"/>
+    </g>
+    <g id="uxDriverLabel" opacity="0" filter="url(#uxSoftShadow)" transform="translate(18 -14)">
+      <path d="M0 14L-5 10.5V17.5Z" fill="#173344"/>
+      <rect width="44" height="28" rx="14" fill="#173344"/>
+      <text x="22" y="18.2" fill="#ffffff" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="850" text-anchor="middle">TY</text>
+    </g>
+  </g>
+
+  <!-- Zbliżająca się i wyprzedzająca karetka na sygnałach -->
+  <g id="uxAmbApproach" opacity="0" transform="translate(174 522)">
+    <path d="M-13 -36L0 -10L13 -36Z" fill="url(#uxAmbBeam)"/>
+    <circle class="ux-pulse-ring" cx="0" cy="0" r="20" fill="#ff3b5c" fill-opacity=".26"/>
+    <g filter="url(#uxSoftShadow)">
+      <rect x="-9" y="-15.5" width="18" height="31" rx="4.8" fill="#ffffff" stroke="#3b5360" stroke-width="1.5"/>
+      <path d="M-6.2 -9.4C-6.2 -11.4 -4.5 -12.6 -2.6 -12.6H2.6C4.5 -12.6 6.2 -11.4 6.2 -9.4L5.5 -5.8H-5.5Z" fill="#63b3dc"/>
+      <rect x="-7.5" y="11" width="15" height="2.4" rx="1.1" fill="#e63952"/>
+      <rect x="-4.4" y=".8" width="8.8" height="8.8" rx="1.8" fill="#ffebee"/>
+      <path d="M0 2.6V7.8M-2.6 5.2H2.6" stroke="#e63952" stroke-linecap="round" stroke-width="1.8"/>
+      <rect x="-6.2" y="-4.8" width="5.8" height="3" rx="1.2" fill="#ff2e4c" class="ux-beacon-red"/>
+      <rect x=".4" y="-4.8" width="5.8" height="3" rx="1.2" fill="#1e88ff" class="ux-beacon-blue"/>
+    </g>
+    <!-- Wyraźna, większa kapsułka z odległością (znika przed minięciem) -->
+    <g id="uxMapAmbPill" filter="url(#uxSoftShadow)" transform="translate(18 -14.5)">
+      <path d="M0 14.5L-5.5 10.5V18.5Z" fill="#d93025"/>
+      <rect width="80" height="29" rx="14.5" fill="#d93025"/>
+      <text id="uxMapAmbDist" x="40" y="19" fill="#ffffff" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="850" text-anchor="middle">400 m ↑</text>
+    </g>
+  </g>
+</svg>
+
+<div class="ux-statusbar">
+  <span id="uxClock">9:41</span>
+  <span class="ux-sys-icons" aria-hidden="true">
+    <svg width="15" height="10" viewBox="0 0 15 10" fill="currentColor"><rect x="0" y="7" width="2.4" height="3" rx=".7"/><rect x="4" y="5" width="2.4" height="5" rx=".7"/><rect x="8" y="3" width="2.4" height="7" rx=".7"/><rect x="12" y="0" width="2.4" height="10" rx=".7"/></svg>
+    <span>5G</span>
+    <svg width="20" height="10" viewBox="0 0 20 10" fill="none"><rect x=".7" y=".7" width="16.6" height="8.6" rx="2.2" stroke="currentColor" stroke-width="1.2"/><rect x="2.4" y="2.4" width="11.5" height="5.2" rx="1" fill="currentColor"/><rect x="18.2" y="3.1" width="1.4" height="3.8" rx=".7" fill="currentColor"/></svg>
+  </span>
 </div>
 
-
-
-<!-- =========================
-     MODAL
-     ========================= -->
-
-<div
-    class="modal"
-    id="modal"
->
-
-    <div class="modal-content">
-
-    <div id="form-content">
-
-        <h2>
-            Chcesz przetestować IOIO GO?
-        </h2>
-
-        <p>
-            Pracujemy nad pierwszym prototypem i szukamy osób,
-            które chciałyby go przetestować oraz podzielić się
-            swoją opinią.
-        </p>
-
-        <input
-            type="text"
-            id="name"
-            placeholder="Imię (opcjonalnie)"
-        >
-
-        <input
-            type="email"
-            id="email"
-            placeholder="Adres e-mail"
-        >
-
-        <div class="modal-buttons">
-
-            <button
-                class="secondary-button"
-                onclick="closeModal()"
-            >
-                Anuluj
-            </button>
-
-            <button
-                class="primary-button"
-                onclick="submitInterest()"
-            >
-                CHCĘ DOŁĄCZYĆ
-            </button>
-
-        </div>
-
-    </div>
-
-
-    <div
-        id="success-content"
-        style="display: none;"
-    >
-
-        <div class="success-message">
-
-            <div class="success-icon">
-                ✓
-            </div>
-
-            <h2>
-                Dzięki! 🚑
-            </h2>
-
-            <p>
-                Twoje zainteresowanie IOIO GO zostało zapisane.
-                Jeśli rozpoczniemy testy prototypu,
-                skontaktujemy się pod podanym adresem.
-            </p>
-
-            <button
-                class="primary-button"
-                onclick="closeModal()"
-            >
-                ZAMKNIJ
-            </button>
-
-        </div>
-
-    </div>
-
+<div class="ux-gmaps-nav" aria-hidden="true">
+  <span class="ux-gmaps-turn">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>
+  </span>
+  <div class="ux-gmaps-nav-copy">
+    <strong id="uxNavDist">460 m</strong>
+    <small>ul. Św. Marcin</small>
+  </div>
+  <span class="ux-gmaps-lanes" aria-hidden="true">
+    <span>↑</span><span class="active">↑</span>
+  </span>
 </div>
 
+<div class="ux-map-alert is-hidden" id="uxAlertCard">
+  <span class="ux-map-icon-wrap">
+    <svg class="ux-map-icon-amb" aria-label="Karetka ze światłami" role="img" viewBox="0 0 80 56">
+      <rect x="18" y="6" width="12" height="6" rx="2" fill="#ff3b5c" class="ux-beacon-red"/>
+      <rect x="31" y="6" width="12" height="6" rx="2" fill="#2e94ff" class="ux-beacon-blue"/>
+      <rect x="7" y="14" width="45" height="27" rx="6" fill="#ffffff" stroke="#3d5563" stroke-width="2"/>
+      <path d="M51 21H63L74 31V41H51Z" fill="#f5f9fb" stroke="#3d5563" stroke-linejoin="round" stroke-width="2"/>
+      <path d="M55 24H62L69 31H55Z" fill="#77bde3"/>
+      <rect x="11" y="18" width="12" height="12" rx="2.5" fill="#e63952"/>
+      <path d="M17 20V28M13 24H21" stroke="#ffffff" stroke-linecap="round" stroke-width="2.4"/>
+      <path d="M27 33H47" stroke="#e63952" stroke-linecap="round" stroke-width="3"/>
+      <circle cx="21" cy="43" r="6.5" fill="#253642" stroke="#ffffff" stroke-width="2"/>
+      <circle cx="60" cy="43" r="6.5" fill="#253642" stroke="#ffffff" stroke-width="2"/>
+    </svg>
+    <svg class="ux-map-icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+  </span>
+  <div class="ux-map-copy">
+    <span class="ux-map-kicker"><img alt="" src="IOIO_AppIcon_1024x1024.png"/><span class="ux-live-dot"></span><span id="uxAlertKicker">ALERT IOIO</span></span>
+    <strong id="uxAlertTitle">Karetka za Tobą</strong>
+    <span class="ux-map-eta" id="uxAlertEta">↑ Zbliża się · ok.&#160;27&#160;s</span>
+  </div>
+  <div class="ux-map-dist">
+    <strong id="uxAlertDist">400</strong>
+    <span>m</span>
+    <span aria-hidden="true" class="ux-map-clear-badge">✓</span>
+  </div>
+  <div aria-hidden="true" class="ux-map-progress"><div class="ux-map-progress-fill" id="uxAlertProgress"></div></div>
 </div>
 
+<div aria-hidden="true" class="ux-speed-limit">50</div>
 
+<div class="ux-gmaps-fab-stack" aria-hidden="true">
+  <span class="ux-gmaps-fab">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#dadce0" stroke-width="1.5"/><polygon points="12,5.5 14.3,12 12,11 9.7,12" fill="#ea4335"/><polygon points="12,18.5 14.3,12 12,13 9.7,12" fill="#9aa0a6"/></svg>
+  </span>
+  <span class="ux-gmaps-fab">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+  </span>
+</div>
 
+<div class="ux-gmaps-bar" aria-hidden="true">
+  <span class="ux-gmaps-btn">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </span>
+  <div class="ux-gmaps-eta"><strong id="uxTripEta">12 min</strong><small id="uxTripMeta">4,8 km · 9:53</small></div>
+  <span class="ux-gmaps-btn">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19V7l4-3 4 3v12"/><path d="M14 10l4-2v11"/><circle cx="10" cy="13" r="1.5" fill="currentColor" stroke="none"/></svg>
+  </span>
+</div>
+</div>
+<div aria-hidden="true" class="ux-device-home"></div>
+</div>
+</div>
+<p class="ux-demo-note">Wizualizacja koncepcyjna · wczesny alert ioio na tle mapy nawigacji</p>
+</div></div></section>
+<section class="block problem" id="problem"><div class="wrap"><div class="section-head"><div class="eyebrow">Znasz tę sytuację?</div><h2>Syrena coraz głośniejsza. A Ty nadal nie wiesz, co zrobić.</h2><p>Słyszysz syrenę, ale nie wiesz, skąd nadjeżdża pojazd. Patrzysz w lusterka, rozglądasz się i obserwujesz innych kierowców. Nie wiesz, czy jechać dalej, zwolnić, czy zmienić pas. A syrena jest coraz głośniejsza.</p></div><div class="problem-grid"><article class="panel"><div aria-hidden="true" class="problem-icon">01 / WYZWANIE</div><h3>Co dzieje się dziś?</h3><p>W kilka sekund próbujesz odpowiedzieć na wiele pytań:</p><ul><li>Skąd nadjeżdża pojazd i jak daleko jest?</li><li>Czy to jeden pojazd, czy kilka?</li><li>Czy porusza się Twoim pasem?</li><li>Czy wyminie Cię z lewej, czy z prawej strony?</li><li>Czy za chwilę zmieni trasę?</li></ul></article><article class="panel answer"><div aria-hidden="true" class="problem-icon">02 / ROZWIĄZANIE</div><h3>Wyobraź sobie, że wiesz wcześniej.</h3><p>Wyobraź sobie, że dowiadujesz się o nadjeżdżającej karetce, zanim jeszcze ją zobaczysz lub usłyszysz. Wiesz, z której strony nadjeżdża, i masz więcej czasu, by bezpiecznie zrobić jej miejsce.</p><p>Wcześniejsze ostrzeżenie pomaga uniknąć nerwowych manewrów — gwałtownego hamowania, nagłej zmiany pasa i sytuacji, w których łatwo o kolizję lub uszkodzenie samochodu.</p><p><strong>Ty reagujesz bezpieczniej. Służby mają większą szansę dotrzeć na czas.</strong></p></article></div></div></section>
+<section class="block" id="korzysci"><div class="wrap"><div class="section-head center"><div class="eyebrow">Dlaczego ioio?</div><h2>Twój spokój. Szybszy przejazd służb.</h2></div><div class="feature-grid"><article class="feature"><span class="num">01</span><h3>Wiesz, z której strony nadjeżdża pojazd</h3><p>Nie musisz zgadywać, czy karetka nadjeżdża z tyłu, z naprzeciwka czy z bocznej ulicy.</p></article><article class="feature"><span class="num">02</span><h3>Chronisz siebie i swój samochód</h3><p>Wcześniejszy sygnał daje więcej czasu na reakcję i ogranicza ryzyko gwałtownego hamowania, kolizji lub uszkodzenia pojazdu.</p></article><article class="feature"><span class="num">03</span><h3>Pomagasz ratować życie</h3><p>Im wcześniej kierowcy wiedzą o nadjeżdżającej karetce, tym szybciej mogą zrobić jej miejsce. A w ratowaniu życia liczy się każda sekunda.</p></article></div><div class="center-cta"><div aria-label="Wybierz sklep z aplikacjami" class="store-links"><button aria-label="Pobierz z App Store" class="store-badge" data-download="benefits" type="button"><img alt="Pobierz z App Store" src="Pobierz-z-App-Store.png"/></button><button aria-label="Pobierz z Google Play" class="store-badge" data-download="benefits" type="button"><img alt="Pobierz z Google Play" src="android-download.png"/></button></div></div></div></section>
+<section class="block steps" id="jak-dziala"><div class="wrap"><div class="section-head center"><div class="eyebrow">Trzy proste kroki</div><h2>Jak działa ioio?</h2></div><div class="steps-grid">
+<article class="step">
+<div class="step-screen"><span class="big">01 / LOKALIZACJA</span><strong>Włącz dostęp do lokalizacji</strong></div>
+<p>Udziel aplikacji dostępu do lokalizacji, aby mogła określić Twoje położenie.</p>
+</article>
+<article class="step">
+<div class="step-screen"><span class="big">02 / OSTRZEŻENIE</span><strong>Otrzymaj alert od ioio</strong></div>
+<p>Gdy pojazd uprzywilejowany zbliża się do Twojej trasy, ioio wysyła krótkie powiadomienie.</p>
+</article>
+<article class="step">
+<div class="step-screen"><span class="big">03 / REAKCJA</span><strong>Sprawdź sytuację i ustąp drogi</strong></div>
+<p>Wiesz, że pojazd się zbliża, więc możesz wcześniej przygotować bezpieczny manewr.</p>
+</article>
+</div><p class="disclaimer">ioio nie zastępuje obserwacji drogi, sygnałów pojazdów uprzywilejowanych ani obowiązujących przepisów.</p></div></section>
+<section class="block pulse" id="emocje"><div class="wrap"><div class="section-head center"><div class="eyebrow">Szybkie pytanie do kierowców</div><h2>Jak bardzo stresujesz się, gdy podczas jazdy słyszysz syrenę?</h2><p>Przypomnij sobie ostatnią taką sytuację.</p></div><div class="pulse-card"><div class="meter-caption">SAMOOCENA · SKALA 1–5</div><div class="pulse-number"><span id="stressValue">3</span>/5</div><label class="muted" for="stressRange">Wybierz poziom stresu od 1 do 5</label><input aria-describedby="stressFeedback" id="stressRange" max="5" min="1" step="1" type="range" value="3"/><div class="scale"><span>1 · Nie stresuję się</span><span>5 · Bardzo się stresuję</span></div><div aria-live="polite" class="pulse-response" id="stressFeedback"><strong id="stressMessageTitle">Wiesz więcej. Reagujesz spokojniej.</strong><span id="stressMessageBody">Wcześniejszy alert może pomóc Ci lepiej zorientować się w sytuacji na drodze.</span></div><div aria-label="Wybierz sklep z aplikacjami" class="store-links"><button aria-label="Pobierz z App Store" class="store-badge" data-download="stress" type="button"><img alt="Pobierz z App Store" src="Pobierz-z-App-Store.png"/></button><button aria-label="Pobierz z Google Play" class="store-badge" data-download="stress" type="button"><img alt="Pobierz z Google Play" src="android-download.png"/></button></div></div></div></section>
+<section class="block faq" id="faq"><div class="wrap"><div class="section-head center"><div class="eyebrow">Najczęstsze pytania</div><h2>Masz pytania? To naturalne.</h2></div><div class="faq-list">
+<details><summary>Jak chroniona jest moja prywatność?</summary><p>Dane lokalizacyjne są wrażliwe, dlatego dostęp do lokalizacji wymaga zgody użytkownika. Na tej stronie do analizy zainteresowania używamy losowego identyfikatora sesji; formularz zbiera adres e-mail i miasto na podstawie zgody.</p></details>
+<details><summary>Gdzie dostępne są ostrzeżenia?</summary><p>Docelowo ioio ma działać tam, gdzie pojazdy uprzywilejowane będą przekazywać informacje potrzebne do ostrzegania. O dostępności testów i wdrożeń poinformujemy zainteresowanych.</p></details>
+<details><summary>Czy mogę używać jej razem z Google Maps lub Apple Maps?</summary><p>Projektujemy ioio tak, aby można było korzystać z niego podczas jazdy z Google Maps lub Apple Maps. Ta funkcja wymaga jeszcze potwierdzenia w testach.</p></details>
+<details><summary>Czy ioio jest aplikacją nawigacyjną?</summary><p>Nie. Nawigacja pokazuje Ci, jak dotrzeć do celu. ioio ma ostrzegać Cię o zbliżających się pojazdach uprzywilejowanych.</p></details>
+<details><summary>Czy ioio pozwala śledzić pojazdy uprzywilejowane?</summary><p>Nie. ioio nie jest narzędziem do śledzenia karetek, policji ani straży pożarnej. Celem jest alert w sytuacji, gdy na drodze zbliża się pojazd jadący na sygnałach.</p></details>
+<details><summary>Czy aplikacja zawsze wykryje karetkę na czas?</summary><p>Nie należy polegać wyłącznie na ostrzeżeniu z telefonu. Zasięg sygnału, opóźnienia i warunki drogowe mogą wpływać na działanie alertów.</p></details>
+<details><summary>Czy korzystanie z aplikacji będzie rozpraszać kierowcę?</summary><p>Projektujemy ioio tak, aby ostrzeżenia były krótkie, czytelne i nie wymagały obsługi telefonu podczas jazdy. Nadal należy obserwować drogę i stosować się do przepisów.</p></details>
+<details><summary>Kiedy będzie można ją pobrać?</summary><p>Kliknij przycisk App Store lub Google Play, aby zostawić kontakt i otrzymać informację o dostępności ioio.</p></details>
+</div></div></section>
+<section class="closing"><div class="wrap"><h2>Gdy usłyszysz ioio… <span class="glow">wiesz, co się zbliża.</span></h2><p>Wcześniejszy alert. Więcej czasu na bezpieczne ustąpienie drogi.</p><div aria-label="Wybierz sklep z aplikacjami" class="store-links"><button aria-label="Pobierz z App Store" class="store-badge" data-download="footer_cta" type="button"><img alt="Pobierz z App Store" src="Pobierz-z-App-Store.png"/></button><button aria-label="Pobierz z Google Play" class="store-badge" data-download="footer_cta" type="button"><img alt="Pobierz z Google Play" src="android-download.png"/></button></div></div></section>
+</main>
+<footer id="kontakt"><div class="wrap"><div class="footer-combined"><div class="footer-about"><a class="brand" href="#start"><img alt="" src="IOIO_AppIcon_1024x1024.png"/><span>ioio</span></a><p>Wczesne ostrzeżenia o zbliżających się pojazdach uprzywilejowanych. Więcej czasu na spokojną reakcję i bezpieczne umożliwienie przejazdu służbom.</p></div><div class="footer-contact"><h3>Kontakt</h3><p>Masz pytanie, pomysł lub chcesz dowiedzieć się więcej o ioio? Napisz lub zadzwoń.</p><a class="contact-link" href="mailto:kontakt@ioiogo.pl">kontakt@ioiogo.pl</a><a class="contact-link" href="tel:+48793123121">+48 793 123 121</a></div></div><div class="footer-legal"><span>© <span id="year"></span> ioio</span></div></div></footer>
+<div aria-hidden="true" aria-labelledby="modalTitle" aria-modal="true" class="modal" id="modal" role="dialog"><div class="dialog"><button aria-label="Zamknij okno" class="close" id="closeModal" type="button">×</button><div id="signupPanel"><div class="eyebrow">Dostęp do ioio</div><h2 id="modalTitle">Pobierz ioio</h2><p>Aplikacja jest jeszcze w przygotowaniu. Zostaw kontakt, jeśli chcesz otrzymać informację o dostępności lub testach.</p><form id="signupForm"><label class="field" for="email">Adres e-mail *</label><input autocomplete="email" id="email" maxlength="254" name="email" placeholder="twoj@email.pl" required="" type="email"/><label class="field" for="city">Miasto *</label><input autocomplete="address-level2" id="city" maxlength="90" name="city" placeholder="Np. Poznań" required="" type="text"/><label class="check"><input id="consent" type="checkbox"/><span>Chcę otrzymać e-mail z informacją, gdy ioio będzie dostępne lub gdy rozpoczną się testy. Zgodę mogę wycofać w dowolnym momencie.</span></label><p class="error" id="formError" role="alert"></p><button class="btn" id="submitButton" type="submit">Przejdź dalej</button><p class="form-note">* Pola wymagane. Zgoda na otrzymywanie wiadomości jest dobrowolna.</p></form></div><div class="success" hidden="" id="successPanel"><div class="success-icon">✓</div><h2>Dziękujemy za zainteresowanie ioio!</h2><p>Pracujemy nad aplikacją, która ma pomagać kierowcom bezpiecznie ustępować drogi pojazdom uprzywilejowanym.</p><p>Jeśli wyraziłeś zgodę na powiadomienia, damy Ci znać o możliwości pobrania aplikacji lub dołączenia do testów.</p><p class="form-note">Aplikacja nie jest jeszcze dostępna do pobrania.</p><div style="text-align:left;background:#061219;border:1px solid #3a5964;border-radius:14px;padding:16px;margin:20px 0"><strong>Twój wybór dotyczący powiadomień</strong><p id="consentStatus" style="margin:8px 0 14px">Nie wyrażono zgody na otrzymywanie wiadomości.</p><div hidden="" id="consentEditor"><label class="check"><input id="consentAfter" type="checkbox"/><span>Chcę otrzymać e-mail, gdy ioio będzie dostępne lub gdy rozpoczną się testy.</span></label><button class="btn" id="saveConsent" type="button">Zapisz wybór</button><p class="error" id="consentError" role="alert"></p></div><button class="btn" id="editConsent" type="button">Sprawdź i zmień mój wybór</button></div><button class="btn" id="successClose" type="button">Zamknij</button></div></div></div>
 <script>
-
-
-    /* =========================
-       MODAL
-       ========================= */
-
-    function openModal() {
-
-    logEvent({
-
-        event: "interest_click",
-
-        product: selectedOption,
-
-        reaction: selectedReaction
-
-    });
-
-
-    document
-        .getElementById("modal")
-        .classList
-        .add("active");
-
-}
-
-
-    function closeModal() {
-
-    document
-        .getElementById("modal")
-        .classList
-        .remove("active");
-
-
-    document
-        .getElementById("form-content")
-        .style.display = "block";
-
-
-    document
-        .getElementById("success-content")
-        .style.display = "none";
-
-}
-
-
-
-    /* =========================
-       WYBÓR FORMY PRODUKTU
-       ========================= */
-
-    let selectedOption = null;
-    const BACKEND_URL = 
-    "https://script.google.com/macros/s/AKfycbzs8nfjmcjuGT-qMsESLe7FnzKUoy0LszwiLYLDF4jSX9MTmQGSrtsJyRJhIEq8cKmt/exec";
-
-    function logEvent(data) {
-
-    fetch(BACKEND_URL, {
-
-        method: "POST",
-
-        mode: "no-cors",
-
-        headers: {
-            "Content-Type": "text/plain;charset=utf-8"
-        },
-
-        body: JSON.stringify(data)
-
-    }).catch(function(error) {
-
-        console.error(
-            "Nie udało się zapisać danych:",
-            error
-        );
-
-    });
-}
-
-    function selectOption(element, option) {
-
-    document
-        .querySelectorAll(".option")
-        .forEach(function(item) {
-
-            item.classList.remove("selected");
-
-        });
-
-
-    element.classList.add("selected");
-
-
-    selectedOption = option;
-
-
-    console.log(
-        "Wybrana forma produktu:",
-        selectedOption
-    );
-
-
-    logEvent({
-
-        event: "product_form",
-
-        product: selectedOption
-
-    });
-
-}
-
-
-
-    /* =========================
-       REAKCJA NA OSTRZEŻENIE
-       ========================= */
-
-    let selectedReaction = null;
-
-
-    function selectReaction(button, reaction) {
-
-    document
-        .querySelectorAll(".reaction")
-        .forEach(function(item) {
-
-            item.classList.remove("selected");
-
-        });
-
-
-    button.classList.add("selected");
-
-
-    selectedReaction = reaction;
-
-
-    console.log(
-        "Reakcja użytkownika:",
-        selectedReaction
-    );
-
-
-    logEvent({
-
-        event: "reaction",
-
-        reaction: selectedReaction,
-
-        product: selectedOption
-
-    });
-}
-
-
-
-    /* =========================
-       ZGŁOSZENIE ZAINTERESOWANIA
-       ========================= */
-
-    function submitInterest() {
-
-    const name =
-        document
-            .getElementById("name")
-            .value
-            .trim();
-
-
-    const email =
-        document
-            .getElementById("email")
-            .value
-            .trim();
-
-
-    if (!email) {
-
-        alert(
-            "Podaj adres e-mail, żebyśmy mogli się skontaktować."
-        );
-
-        return;
-
+    // Zachowano istniejący adres Google Apps Script z przesłanego prototypu.
+    // WAŻNE: mode: no-cors nie pozwala odczytać odpowiedzi serwera ani potwierdzić zapisu. Sprawdź arkusz po wdrożeniu.
+    const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbzs8nfjmcjuGT-qMsESLe7FnzKUoy0LszwiLYLDF4jSX9MTmQGSrtsJyRJhIEq8cKmt/exec';
+    const modal = document.getElementById('modal');
+    const form = document.getElementById('signupForm');
+    const stress = document.getElementById('stressRange');
+    let lastTrigger = null;
+    let currentSource = null;
+    let stressRecorded = false;
+    let stressTouched = false;
+    let submittedEmail = '';
+    let submittedCity = '';
+    let currentConsent = false;
+
+    // Jedna sesja = jedna karta przeglądarki do czasu jej zamknięcia.
+    // Identyfikator nie zawiera danych osobowych i nie używa cookies.
+    function createSessionId() {
+      if (window.crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+      if (window.crypto && typeof crypto.getRandomValues === 'function') {
+        const bytes = crypto.getRandomValues(new Uint8Array(16));
+        return Array.from(bytes, b => b.toString(16).padStart(2,'0')).join('');
+      }
+      return 'temporary-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+    }
+    let sessionId;
+    try {
+      sessionId = sessionStorage.getItem('ioio_session_id');
+      if (!sessionId) {
+        sessionId = createSessionId();
+        sessionStorage.setItem('ioio_session_id', sessionId);
+      }
+      stressRecorded = sessionStorage.getItem('ioio_stress_recorded') === '1';
+    } catch (error) {
+      sessionId = createSessionId();
     }
 
+    function logEvent(payload) {
+      return fetch(BACKEND_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          ...payload,
+          session_id: sessionId,
+          source: payload.source ?? currentSource ?? null,
+          page: 'ioio_fake_door_v12'
+        })
+      });
+    }
+    function track(payload) {
+      logEvent(payload).catch(err => console.warn('Błąd wysyłania zdarzenia', err));
+    }
+    function openModal(source, trigger) {
+      currentSource = source;
+      lastTrigger = trigger;
+      document.getElementById('signupPanel').hidden = false;
+      document.getElementById('successPanel').hidden = true;
+      document.getElementById('formError').textContent = '';
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+      document.body.classList.add('modal-open');
+      document.getElementById('email').focus();
+      track({event:'interest_click',source, stress_level: stressTouched ? Number(stress.value) : null});
+    }
+    function closeModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+      document.body.classList.remove('modal-open');
+      lastTrigger?.focus();
+    }
+    document.querySelectorAll('[data-download]').forEach(button =>
+      button.addEventListener('click', () => openModal(button.dataset.download, button))
+    );
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    document.getElementById('successClose').addEventListener('click', closeModal);
+    document.getElementById('editConsent').addEventListener('click', () => { document.getElementById('consentAfter').checked = currentConsent; document.getElementById('consentEditor').hidden = false; document.getElementById('editConsent').hidden = true; });
+    document.getElementById('saveConsent').addEventListener('click', async () => {
+      const nextConsent = document.getElementById('consentAfter').checked; const save = document.getElementById('saveConsent');
+      save.disabled = true; save.textContent = 'Zapisywanie…'; document.getElementById('consentError').textContent = '';
+      try { await logEvent({event:'consent_update', email:submittedEmail, city:submittedCity, consent:nextConsent}); currentConsent = nextConsent;
+        document.getElementById('consentStatus').textContent = currentConsent ? 'Wyrażono zgodę na otrzymywanie wiadomości.' : 'Nie wyrażono zgody na otrzymywanie wiadomości.';
+        document.getElementById('consentEditor').hidden = true; document.getElementById('editConsent').hidden = false;
+      } catch (err) { document.getElementById('consentError').textContent = 'Nie udało się zapisać zmiany. Spróbuj ponownie.'; }
+      finally { save.disabled = false; save.textContent = 'Zapisz wybór'; }
+    });
+    modal.addEventListener('click', e => {if (e.target === modal) closeModal();});
+    document.addEventListener('keydown', e => {if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();});
+    const response = {
+      1:{title:'Pomóż kierowcom i służbom',body:'Nawet gdy zachowujesz spokój, wcześniejsze ostrzeżenie może pomóc innym zrobić miejsce karetce.'},
+      2:{title:'Ułatw służbom przejazd',body:'Wiedząc wcześniej, skąd nadjeżdża pojazd, możesz spokojniej przygotować się do ustąpienia mu drogi.'},
+      3:{title:'Wiedz, co dzieje się na drodze',body:'Informacja o kierunku nadjeżdżania może pomóc Ci podjąć decyzję bez zgadywania.'},
+      4:{title:'Daj sobie więcej czasu',body:'Wcześniejszy alert może zmniejszyć stres związany z nagłym pojawieniem się syreny.'},
+      5:{title:'Mniej paniki, bezpieczniejsza reakcja',body:'Wcześniejsza informacja może pomóc uniknąć nerwowych manewrów. Podczas jazdy przede wszystkim obserwuj drogę.'}
+    };
+    function updateStressMessage() {
+      const answer = response[Number(stress.value)];
+      document.getElementById('stressValue').textContent = stress.value;
+      document.getElementById('stressMessageTitle').textContent = answer.title;
+      document.getElementById('stressMessageBody').textContent = answer.body;
+    }
+    updateStressMessage();
+    stress.addEventListener('input', () => {
+      stressTouched = true;
+      updateStressMessage();
+    });
+    // Jedna pierwsza odpowiedź stresowa na sesję, aby nie mnożyć wpisów.
+    stress.addEventListener('change', () => {
+      stressTouched = true;
+      if (stressRecorded) return;
+      track({event:'stress_level', stress_level:Number(stress.value), source:'stress'});
+      stressRecorded = true;
+      try { sessionStorage.setItem('ioio_stress_recorded','1'); } catch (error) {}
+    });
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const submit = document.getElementById('submitButton');
+      const error = document.getElementById('formError');
+      error.textContent = '';
+      submit.disabled = true;
+      submit.textContent = 'Wysyłanie…';
+      try {
+        submittedEmail = document.getElementById('email').value.trim();
+        submittedCity = document.getElementById('city').value.trim();
+        currentConsent = document.getElementById('consent').checked;
+        await logEvent({
+          event:'signup',
+          email:submittedEmail,
+          city:submittedCity,
+          consent:currentConsent,
+          stress_level:stressTouched ? Number(stress.value) : null
+        });
+        document.getElementById('signupPanel').hidden = true;
+        document.getElementById('successPanel').hidden = false;
+        document.getElementById('consentStatus').textContent = currentConsent ? 'Wyrażono zgodę na otrzymywanie wiadomości.' : 'Nie wyrażono zgody na otrzymywanie wiadomości.';
+        document.getElementById('consentEditor').hidden = true; document.getElementById('editConsent').hidden = false;
+        document.getElementById('successClose').focus();
+        form.reset();
+      } catch (err) {
+        error.textContent = 'Nie udało się wysłać zgłoszenia. Sprawdź połączenie i spróbuj ponownie.';
+        console.error(err);
+      } finally {
+        submit.disabled = false;
+        submit.textContent = 'Przejdź dalej';
+      }
+    });
 
-    logEvent({
+    // Naturalna sekwencja 1:1 w ruchu (~29 km/h vs karetka ~83 km/h):
+    // 1) czysta nawigacja Google Maps (bez alertu, karetki i etykiety TY),
+    // 2) po chwili pojawia się alert ioio (400 m · ok. 27 s), karetka i etykieta TY,
+    // 3) wszystkie dystanse (górny pasek, dolne 4,8 km -> 4,5 km, czas 12 -> 11 min i 400 m -> 0 m) maleją proporcjonalnie 1:1,
+    // 4) po minięciu wyskakuje zielone potwierdzenie i po kilku sekundach baner oraz TY znikają.
+    const deviceEl = document.getElementById('uxDevice');
+    const alertCardEl = document.getElementById('uxAlertCard');
+    const alertKickerEl = document.getElementById('uxAlertKicker');
+    const alertTitleEl = document.getElementById('uxAlertTitle');
+    const alertDistEl = document.getElementById('uxAlertDist');
+    const alertEtaEl = document.getElementById('uxAlertEta');
+    const alertProgressEl = document.getElementById('uxAlertProgress');
+    const clockEl = document.getElementById('uxClock');
+    const navDistEl = document.getElementById('uxNavDist');
+    const tripEtaEl = document.getElementById('uxTripEta');
+    const tripMetaEl = document.getElementById('uxTripMeta');
+    const routeCasingEl = document.getElementById('uxRouteCasing');
+    const routeFillEl = document.getElementById('uxRouteFill');
+    const driverGroupEl = document.getElementById('uxDriverGroup');
+    const driverLabelEl = document.getElementById('uxDriverLabel');
+    const ambEl = document.getElementById('uxAmbApproach');
+    const mapAmbPillEl = document.getElementById('uxMapAmbPill');
+    const mapAmbDistEl = document.getElementById('uxMapAmbDist');
+    const corridorGroupEl = document.getElementById('uxCorridorGroup');
+    const corridorGlowEl = document.getElementById('uxCorridorGlowLine');
+    const corridorFlowEl = document.getElementById('uxCorridorFlowLine');
 
-    event: "signup",
+    if (alertCardEl && ambEl && driverGroupEl && alertDistEl && alertEtaEl && mapAmbDistEl) {
+      const laneX = 174;
+      const driverStartY = 385;
+      const pxPerMeter = 0.36;
+      const navStartMeters = 460;
+      const tripStartMeters = 4840; // wyświetla 4,8 km i proporcjonalnie spada do 4,5 km
+      const driverSpeedMps = 8.0;   // ~29 km/h
+      const ambSpeedMps = 23.0;     // ~83 km/h
+      const closingSpeedMps = ambSpeedMps - driverSpeedMps; // 15.0 m/s -> 1:1 sekundy
+      const startGap = 400;         // 400 m / 15 m/s = 26.7 s realnego czasu
+      const introSec = 2.5;         // najpierw sama czysta nawigacja
+      const passSec = introSec + startGap / closingSpeedMps; // ~29.17 s
+      const clearBannerSec = passSec + 1.0; // ~30.17 s (karetka minęła -> zielony baner)
+      const dismissSec = clearBannerSec + 4.0; // ~34.17 s (baner i TY znikają)
+      const minuteTickSec = 14.0;   // zegar 9:41 -> 9:42 oraz ETA 12 min -> 11 min (przyjazd 9:53)
+      const totalSec = 36.8;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    product: selectedOption,
+      function clamp01(v) { return Math.max(0, Math.min(1, v)); }
 
-    reaction: selectedReaction,
+      function renderScene(tSec) {
+        const loopFade = tSec < 0.4 ? clamp01(tSec / 0.4) : (tSec > totalSec - 0.4 ? clamp01((totalSec - tSec) / 0.4) : 1);
+        const driverMovedM = tSec * driverSpeedMps;
+        const driverY = driverStartY - driverMovedM * pxPerMeter;
 
-    name: name,
+        driverGroupEl.setAttribute('transform', 'translate(' + laneX + ' ' + driverY.toFixed(1) + ')');
+        driverGroupEl.setAttribute('opacity', loopFade.toFixed(3));
 
-    email: email
+        // Wszystkie wskaźniki podróży aktualizowane proporcjonalnie do przejechanego dystansu.
+        if (navDistEl) {
+          const navRemaining = Math.max(50, Math.round((navStartMeters - driverMovedM) / 10) * 10);
+          navDistEl.textContent = navRemaining + ' m';
+        }
+        const minutePassed = tSec >= minuteTickSec;
+        if (clockEl) clockEl.textContent = minutePassed ? '9:42' : '9:41';
+        if (tripEtaEl) tripEtaEl.textContent = minutePassed ? '11 min' : '12 min';
+        if (tripMetaEl) {
+          const remainingKm = Math.max(0.1, (tripStartMeters - driverMovedM) / 1000).toFixed(1).replace('.', ',');
+          tripMetaEl.textContent = remainingKm + ' km · 9:53';
+        }
+        if (routeCasingEl && routeFillEl) {
+          const dyStr = driverY.toFixed(1);
+          routeCasingEl.setAttribute('y1', dyStr);
+          routeFillEl.setAttribute('y1', dyStr);
+        }
 
-});
+        const alertActive = tSec >= introSec && tSec < dismissSec;
+        const isClear = tSec >= clearBannerSec;
+        const isBuzzing = !reducedMotion && tSec >= introSec && tSec < introSec + 1.05;
+        alertCardEl.classList.toggle('is-hidden', !alertActive);
+        alertCardEl.classList.toggle('is-clear', isClear);
+        alertCardEl.classList.toggle('is-arriving', isBuzzing);
+        if (deviceEl) deviceEl.classList.toggle('is-vibrating', isBuzzing);
 
+        // Etykieta TY pojawia się dopiero wraz z alertem i znika razem z nim.
+        if (driverLabelEl) {
+          const labelIn = clamp01((tSec - introSec) / 0.45);
+          const labelOut = tSec > dismissSec - 0.45 ? clamp01((dismissSec - tSec) / 0.45) : 1;
+          const labelOpacity = tSec < introSec || tSec >= dismissSec ? 0 : labelIn * labelOut;
+          driverLabelEl.setAttribute('opacity', labelOpacity.toFixed(3));
+        }
 
-    document
-        .getElementById("form-content")
-        .style.display = "none";
+        if (tSec < introSec) {
+          ambEl.setAttribute('opacity', '0');
+          if (corridorGroupEl) corridorGroupEl.setAttribute('opacity', '0');
+          return;
+        }
 
-    document
-        .getElementById("success-content")
-        .style.display = "block";
+        const sinceAlertSec = tSec - introSec;
+        const gapM = startGap - sinceAlertSec * closingSpeedMps;
+        const ambY = driverY + gapM * pxPerMeter;
 
+        const enterFade = clamp01(sinceAlertSec / 0.6);
+        const departFade = gapM < -55 ? clamp01((gapM + 90) / 35) : 1;
+        const ambOpacity = enterFade * departFade;
 
-}
+        ambEl.setAttribute('transform', 'translate(' + laneX + ' ' + ambY.toFixed(1) + ')');
+        ambEl.setAttribute('opacity', ambOpacity.toFixed(3));
 
+        if (mapAmbPillEl) {
+          const pillFade = clamp01((gapM - 65) / 30);
+          mapAmbPillEl.setAttribute('opacity', pillFade.toFixed(3));
+        }
 
+        if (corridorGlowEl && corridorFlowEl && corridorGroupEl) {
+          const corridorFade = clamp01((gapM - 12) / 40) * ambOpacity;
+          const ayStr = ambY.toFixed(1);
+          const dyStr = (driverY + 12).toFixed(1);
+          corridorGlowEl.setAttribute('x1', String(laneX));
+          corridorGlowEl.setAttribute('y1', ayStr);
+          corridorGlowEl.setAttribute('x2', String(laneX));
+          corridorGlowEl.setAttribute('y2', dyStr);
+          corridorFlowEl.setAttribute('x1', String(laneX));
+          corridorFlowEl.setAttribute('y1', ayStr);
+          corridorFlowEl.setAttribute('x2', String(laneX));
+          corridorFlowEl.setAttribute('y2', dyStr);
+          corridorGroupEl.setAttribute('opacity', corridorFade.toFixed(3));
+        }
 
-    /* =========================
-       ZAMKNIĘCIE MODALA
-       KLIKNIĘCIEM POZA NIM
-       ========================= */
+        if (isClear) {
+          if (alertKickerEl) alertKickerEl.textContent = 'DROGA WOLNA · IOIO';
+          if (alertTitleEl) alertTitleEl.textContent = 'Karetka przejechała';
+          alertEtaEl.textContent = 'Możesz spokojnie jechać dalej';
+        } else {
+          const clampedGap = Math.max(0, gapM);
+          const displayDist = Math.round(clampedGap / 5) * 5;
+          const etaSec = Math.max(1, Math.round(clampedGap / closingSpeedMps));
+          const progress = clamp01((startGap - clampedGap) / startGap);
 
-    document
-        .getElementById("modal")
-        .addEventListener(
-            "click",
-            function(event) {
+          if (alertKickerEl) alertKickerEl.textContent = 'ALERT IOIO';
+          if (alertTitleEl) alertTitleEl.textContent = 'Karetka za Tobą';
+          alertDistEl.textContent = String(displayDist);
+          mapAmbDistEl.textContent = displayDist + ' m ↑';
+          if (alertProgressEl) alertProgressEl.style.width = (10 + progress * 90).toFixed(1) + '%';
+          alertEtaEl.textContent = '↑ Zbliża się · ok.\u00a0' + etaSec + '\u00a0s';
+        }
+      }
 
-                if (
-                    event.target ===
-                    document.getElementById("modal")
-                ) {
-
-                    closeModal();
-
-                }
-
-            }
-        );
-        logEvent({
-    event: "page_view"
-});
-
-
-</script>
-
+      if (reducedMotion) {
+        renderScene(10.0);
+      } else {
+        let startTime = null;
+        function step(ts) {
+          if (startTime === null) startTime = ts;
+          const tSec = ((ts - startTime) / 1000) % totalSec;
+          renderScene(tSec);
+          requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+    track({event:'page_view',source:null});
+  </script>
 </body>
 </html>
