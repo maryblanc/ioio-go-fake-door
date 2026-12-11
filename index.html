@@ -156,15 +156,14 @@ header .store-badge img {
 .ux-statusbar{position:absolute;z-index:7;top:12px;left:22px;right:20px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:750;letter-spacing:.01em;color:#1d2b33;pointer-events:none}
 .ux-sys-icons{display:inline-flex;align-items:center;gap:5px}
 
-@keyframes uxBeaconRed{0%,45%{opacity:1;filter:drop-shadow(0 0 5px #ff2e4c)}50%,95%{opacity:.18;filter:none}100%{opacity:1}}
-@keyframes uxBeaconBlue{0%,45%{opacity:.18;filter:none}50%,95%{opacity:1;filter:drop-shadow(0 0 5px #2e94ff)}100%{opacity:.18}}
-@keyframes uxIconGlow{0%,45%{box-shadow:0 0 14px rgba(255,59,92,.32),inset 0 0 10px rgba(255,59,92,.14)}50%,95%{box-shadow:0 0 14px rgba(46,148,255,.3),inset 0 0 10px rgba(46,148,255,.14)}100%{box-shadow:0 0 14px rgba(255,59,92,.32),inset 0 0 10px rgba(255,59,92,.14)}}
+@keyframes uxBeaconRed{0%,45%{opacity:1}50%,95%{opacity:.22}100%{opacity:1}}
+@keyframes uxBeaconBlue{0%,45%{opacity:.22}50%,95%{opacity:1}100%{opacity:.22}}
 @keyframes uxFlowUp{from{stroke-dashoffset:26}to{stroke-dashoffset:0}}
 @keyframes uxPulseRing{0%{transform:scale(.78);opacity:.65}75%{transform:scale(1.75);opacity:0}100%{transform:scale(1.75);opacity:0}}
-@keyframes uxHapticBuzz{0%,100%{transform:translate3d(0,0,0)}7%{transform:translate3d(-3px,0,0) rotate(-.35deg)}14%{transform:translate3d(3px,0,0) rotate(.35deg)}21%{transform:translate3d(-2.5px,0,0) rotate(-.25deg)}28%{transform:translate3d(2px,0,0) rotate(.2deg)}35%,48%{transform:translate3d(0,0,0)}55%{transform:translate3d(-3px,0,0) rotate(-.35deg)}62%{transform:translate3d(3px,0,0) rotate(.35deg)}69%{transform:translate3d(-2px,0,0) rotate(-.2deg)}76%{transform:translate3d(1.5px,0,0)}84%{transform:translate3d(0,0,0)}}
-@keyframes uxVibeWaveL{0%{opacity:0;transform:translateX(8px) scale(.86)}20%{opacity:.95;transform:translateX(0) scale(1)}50%{opacity:.45;transform:translateX(-3px) scale(1.04)}66%{opacity:.95;transform:translateX(-1px) scale(1.02)}100%{opacity:0;transform:translateX(-10px) scale(1.12)}}
-@keyframes uxVibeWaveR{0%{opacity:0;transform:translateX(-8px) scale(.86)}20%{opacity:.95;transform:translateX(0) scale(1)}50%{opacity:.45;transform:translateX(3px) scale(1.04)}66%{opacity:.95;transform:translateX(1px) scale(1.02)}100%{opacity:0;transform:translateX(10px) scale(1.12)}}
-@keyframes uxAlertFlash{0%{box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 0 0 rgba(255,77,106,.75)}45%{box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 0 11px rgba(255,77,106,0)}70%{box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 0 0 rgba(255,77,106,.55)}100%{box-shadow:0 18px 40px rgba(0,0,0,.52),0 0 0 3px rgba(255,77,106,.2)}}
+@keyframes uxHapticBuzz{0%,100%{transform:translate3d(0,0,0)}7%{transform:translate3d(-3px,0,0) rotate(-.3deg)}14%{transform:translate3d(3px,0,0) rotate(.3deg)}21%{transform:translate3d(-2.5px,0,0) rotate(-.2deg)}28%{transform:translate3d(2px,0,0) rotate(.18deg)}35%,48%{transform:translate3d(0,0,0)}55%{transform:translate3d(-3px,0,0) rotate(-.3deg)}62%{transform:translate3d(3px,0,0) rotate(.3deg)}69%{transform:translate3d(-2px,0,0) rotate(-.18deg)}76%{transform:translate3d(1.5px,0,0)}84%{transform:translate3d(0,0,0)}}
+@keyframes uxVibeWaveL{0%{opacity:0;transform:translateX(8px) scale(.86)}20%{opacity:.9;transform:translateX(0) scale(1)}50%{opacity:.4;transform:translateX(-3px) scale(1.04)}66%{opacity:.9;transform:translateX(-1px) scale(1.02)}100%{opacity:0;transform:translateX(-10px) scale(1.12)}}
+@keyframes uxVibeWaveR{0%{opacity:0;transform:translateX(-8px) scale(.86)}20%{opacity:.9;transform:translateX(0) scale(1)}50%{opacity:.4;transform:translateX(3px) scale(1.04)}66%{opacity:.9;transform:translateX(1px) scale(1.02)}100%{opacity:0;transform:translateX(10px) scale(1.12)}}
+@keyframes uxAlertFlash{0%{box-shadow:0 6px 20px rgba(32,33,36,.22),0 0 0 0 rgba(217,48,37,.45)}55%{box-shadow:0 6px 20px rgba(32,33,36,.22),0 0 0 8px rgba(217,48,37,0)}100%{box-shadow:0 6px 20px rgba(32,33,36,.22),0 2px 6px rgba(32,33,36,.12)}}
 
 .ux-beacon-red{animation:uxBeaconRed .85s linear infinite}
 .ux-beacon-blue{animation:uxBeaconBlue .85s linear infinite}
@@ -180,33 +179,31 @@ header .store-badge img {
 .ux-gmaps-lanes{display:inline-flex;align-items:center;gap:3px;padding:3px 7px;border-radius:8px;background:rgba(0,0,0,.2);color:rgba(255,255,255,.55);font-size:11px;font-weight:800;line-height:1;flex:none}
 .ux-gmaps-lanes .active{color:#ffffff}
 
-.ux-map-alert{position:absolute;z-index:6;top:101px;left:10px;right:10px;display:flex;align-items:center;gap:10px;padding:12px 12px 14px 11px;border-radius:19px;background:linear-gradient(155deg,rgba(14,29,39,.985),rgba(7,17,24,.985));border:2px solid #ff4d6a;border-left:5px solid #ff3b5c;box-shadow:0 18px 40px rgba(0,0,0,.52),0 0 0 3px rgba(255,77,106,.2),inset 0 1px 0 rgba(255,255,255,.14);color:#f4fcfd;backdrop-filter:blur(14px);overflow:hidden;opacity:1;transform:translateY(0) scale(1);transition:opacity .42s ease,transform .42s cubic-bezier(.22,1,.36,1),background .45s ease,border-color .45s ease,box-shadow .45s ease}
-.ux-map-alert.is-hidden{opacity:0;transform:translateY(-14px) scale(.97);pointer-events:none}
+.ux-map-alert{position:absolute;z-index:6;top:102px;left:11px;right:11px;display:flex;align-items:center;gap:11px;padding:11px 12px 13px;border-radius:18px;background:#ffffff;border:1px solid #dadce0;box-shadow:0 6px 20px rgba(32,33,36,.22),0 2px 6px rgba(32,33,36,.12);color:#202124;overflow:hidden;opacity:1;transform:translateY(0) scale(1);transition:opacity .38s ease,transform .38s cubic-bezier(.22,1,.36,1),border-color .35s ease,box-shadow .35s ease}
+.ux-map-alert.is-hidden{opacity:0;transform:translateY(-12px) scale(.98);pointer-events:none}
 .ux-map-alert.is-arriving{animation:uxAlertFlash 1.05s ease-out 2}
-.ux-map-alert.is-clear{background:linear-gradient(155deg,rgba(8,37,30,.985),rgba(6,24,20,.985));border-color:#34d399;border-left-color:#22c55e;box-shadow:0 18px 38px rgba(4,28,22,.48),0 0 0 3px rgba(52,211,153,.2),inset 0 1px 0 rgba(167,243,208,.18)}
-.ux-map-progress{position:absolute;left:0;right:0;bottom:0;height:3.5px;background:rgba(255,255,255,.1);transition:opacity .35s ease}
+.ux-map-alert.is-clear{border-color:#ceead6}
+.ux-map-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:#f1f3f4;transition:opacity .3s ease}
 .ux-map-alert.is-clear .ux-map-progress{opacity:0}
-.ux-map-progress-fill{height:100%;width:12%;background:linear-gradient(90deg,#47eaf0,#ff4d6a);border-radius:0 3px 3px 0}
-.ux-map-icon-wrap{width:48px;height:48px;flex:none;border-radius:14px;background:rgba(255,68,96,.18);border:1.5px solid rgba(255,95,115,.5);display:grid;place-items:center;animation:uxIconGlow .85s linear infinite;transition:background .4s ease,border-color .4s ease,box-shadow .4s ease}
-.ux-map-alert.is-clear .ux-map-icon-wrap{background:rgba(52,211,153,.18);border-color:rgba(52,211,153,.55);animation:none;box-shadow:0 0 18px rgba(52,211,153,.26)}
-.ux-map-icon-wrap svg{width:40px;height:auto;display:block}
-.ux-map-icon-check{display:none!important;width:25px!important;height:25px!important;color:#34d399}
+.ux-map-progress-fill{height:100%;width:12%;background:#d93025;border-radius:0 2px 2px 0}
+.ux-map-icon-wrap{width:44px;height:44px;flex:none;border-radius:50%;background:#fce8e6;display:grid;place-items:center;transition:background .35s ease}
+.ux-map-alert.is-clear .ux-map-icon-wrap{background:#e6f4ea}
+.ux-map-icon-wrap svg{width:32px;height:auto;display:block}
+.ux-map-icon-check{display:none!important;width:22px!important;height:22px!important;color:#188038}
 .ux-map-alert.is-clear .ux-map-icon-amb{display:none!important}
 .ux-map-alert.is-clear .ux-map-icon-check{display:block!important}
-.ux-map-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.ux-map-kicker{display:inline-flex;align-items:center;gap:5px;font-size:.61rem;letter-spacing:.08em;font-weight:850;color:#ffb0bd;text-transform:uppercase;transition:color .4s ease}
-.ux-map-alert.is-clear .ux-map-kicker{color:#6ee7b7}
-.ux-map-kicker img{width:15px;height:15px;border-radius:4px;display:block;flex:none}
-.ux-live-dot{width:7px;height:7px;border-radius:50%;background:#ff4462;box-shadow:0 0 9px #ff4462;flex:none;transition:background .4s ease,box-shadow .4s ease}
-.ux-map-alert.is-clear .ux-live-dot{background:#34d399;box-shadow:0 0 9px #34d399}
-.ux-map-copy strong{font-size:1.08rem;line-height:1.12;font-weight:850;color:#ffffff;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ux-map-eta{font-size:.76rem;color:#ddf4f9;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .4s ease}
-.ux-map-alert.is-clear .ux-map-eta{color:#a7f3d0}
-.ux-map-dist{flex:none;padding:6px 10px;border-radius:13px;background:rgba(255,68,96,.16);border:1px solid rgba(255,95,118,.38);display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:62px;transition:background .4s ease,border-color .4s ease}
-.ux-map-alert.is-clear .ux-map-dist{background:transparent;border-color:transparent;padding:0 2px;min-width:36px}
-.ux-map-dist strong{font-size:1.96rem;line-height:.95;font-weight:900;letter-spacing:-.05em;color:#ffffff;font-variant-numeric:tabular-nums}
-.ux-map-dist span{font-size:.72rem;font-weight:800;color:#ff94a5;margin-top:2px;letter-spacing:.02em}
-.ux-map-clear-badge{display:none;width:32px;height:32px;border-radius:50%;background:rgba(52,211,153,.22);border:1.5px solid #34d399;color:#6ee7b7;place-items:center;font-size:16px;font-weight:900}
+.ux-map-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ux-map-kicker{display:inline-flex;align-items:center;gap:5px;font-size:.66rem;letter-spacing:.01em;font-weight:650;color:#d93025;transition:color .35s ease}
+.ux-map-alert.is-clear .ux-map-kicker{color:#188038}
+.ux-map-kicker img{width:14px;height:14px;border-radius:4px;display:block;flex:none}
+.ux-live-dot{display:none}
+.ux-map-copy strong{font-size:1.01rem;line-height:1.18;font-weight:750;color:#202124;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ux-map-eta{font-size:.75rem;color:#5f6368;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ux-map-dist{flex:none;padding:6px 10px;border-radius:12px;background:#fce8e6;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:58px;transition:background .35s ease}
+.ux-map-alert.is-clear .ux-map-dist{background:transparent;padding:0;min-width:32px}
+.ux-map-dist strong{font-size:1.42rem;line-height:1;font-weight:800;letter-spacing:-.035em;color:#c5221f;font-variant-numeric:tabular-nums}
+.ux-map-dist span{font-size:.66rem;font-weight:700;color:#c5221f;margin-top:2px}
+.ux-map-clear-badge{display:none;width:30px;height:30px;border-radius:50%;background:#e6f4ea;color:#188038;place-items:center;font-size:15px;font-weight:800}
 .ux-map-alert.is-clear .ux-map-dist strong,.ux-map-alert.is-clear .ux-map-dist span{display:none}
 .ux-map-alert.is-clear .ux-map-clear-badge{display:grid}
 
@@ -221,23 +218,22 @@ header .store-badge img {
 .ux-gmaps-eta small{font-size:.73rem;color:#5f6368;font-weight:600;font-variant-numeric:tabular-nums}
 
 .ux-device-home{position:absolute;z-index:8;bottom:7px;left:50%;transform:translateX(-50%);height:4px;width:92px;background:#2f434c;border-radius:4px;opacity:.42;pointer-events:none}
-.ux-demo-note{font-size:.74rem;text-align:center;line-height:1.4;color:#93b0bd;margin:13px 0 0}
 
 @media(max-width:760px){.ux-demo{padding:24px 0 0}.ux-device{width:min(365px,100%)}}
+@media(max-width:460px){.ux-vibe-wave{display:none}}
 @media(max-width:420px){
   .ux-device{width:min(328px,100%);padding:8px;border-radius:43px}
-  .ux-vibe-wave{display:none}
   .ux-device-notch{top:14px;width:74px;height:18px}
   .ux-device-body{height:604px;border-radius:35px}
   .ux-statusbar{top:10px;left:18px;right:16px}
   .ux-gmaps-nav{top:34px;left:9px;right:9px;padding:8px 10px}
-  .ux-map-alert{top:94px;left:8px;right:8px;padding:10px 9px 12px;gap:8px}
-  .ux-map-icon-wrap{width:42px;height:42px}
-  .ux-map-icon-wrap svg{width:35px}
-  .ux-map-copy strong{font-size:.96rem}
+  .ux-map-alert{top:94px;left:9px;right:9px;padding:10px 10px 12px;gap:9px}
+  .ux-map-icon-wrap{width:40px;height:40px}
+  .ux-map-icon-wrap svg{width:30px}
+  .ux-map-copy strong{font-size:.93rem}
   .ux-map-eta{font-size:.69rem}
-  .ux-map-dist{padding:5px 8px;min-width:54px}
-  .ux-map-dist strong{font-size:1.68rem}
+  .ux-map-dist{padding:5px 8px;min-width:52px}
+  .ux-map-dist strong{font-size:1.28rem}
   .ux-speed-limit{left:10px;bottom:78px;width:30px;height:30px;font-size:11px;border-width:2.8px}
   .ux-gmaps-fab-stack{right:10px;bottom:78px}
   .ux-gmaps-bar{left:9px;right:9px;bottom:16px;padding:9px 11px}
@@ -252,12 +248,12 @@ header .store-badge img {
 <div aria-label="Wizualizacja wczesnego alertu ioio na mapie nawigacji: zbliżająca się karetka za kierowcą" class="device-area ux-demo">
 <div class="ux-device" id="uxDevice">
 <svg aria-hidden="true" class="ux-vibe-wave ux-vibe-wave-l" viewBox="0 0 24 84" fill="none">
-  <path d="M19 16C12 28 12 56 19 68" stroke="#ff5c77" stroke-width="2.6" stroke-linecap="round"/>
-  <path d="M11 8C3 24 3 60 11 76" stroke="#47eaf0" stroke-width="2.2" stroke-linecap="round" opacity=".82"/>
+  <path d="M19 16C12 28 12 56 19 68" stroke="#e2eef2" stroke-width="2.4" stroke-linecap="round" opacity=".88"/>
+  <path d="M11 8C3 24 3 60 11 76" stroke="#94b4c0" stroke-width="2" stroke-linecap="round" opacity=".55"/>
 </svg>
 <svg aria-hidden="true" class="ux-vibe-wave ux-vibe-wave-r" viewBox="0 0 24 84" fill="none">
-  <path d="M5 16C12 28 12 56 5 68" stroke="#ff5c77" stroke-width="2.6" stroke-linecap="round"/>
-  <path d="M13 8C21 24 21 60 13 76" stroke="#47eaf0" stroke-width="2.2" stroke-linecap="round" opacity=".82"/>
+  <path d="M5 16C12 28 12 56 5 68" stroke="#e2eef2" stroke-width="2.4" stroke-linecap="round" opacity=".88"/>
+  <path d="M13 8C21 24 21 60 13 76" stroke="#94b4c0" stroke-width="2" stroke-linecap="round" opacity=".55"/>
 </svg>
 <div aria-hidden="true" class="ux-device-notch"></div>
 <div class="ux-device-body">
@@ -437,9 +433,9 @@ header .store-badge img {
     <svg class="ux-map-icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
   </span>
   <div class="ux-map-copy">
-    <span class="ux-map-kicker"><img alt="" src="IOIO_AppIcon_1024x1024.png"/><span class="ux-live-dot"></span><span id="uxAlertKicker">ALERT IOIO</span></span>
+    <span class="ux-map-kicker"><img alt="" src="IOIO_AppIcon_1024x1024.png"/><span id="uxAlertKicker">ioio · Alert</span></span>
     <strong id="uxAlertTitle">Karetka za Tobą</strong>
-    <span class="ux-map-eta" id="uxAlertEta">↑ Zbliża się · ok.&#160;27&#160;s</span>
+    <span class="ux-map-eta" id="uxAlertEta">Zbliża się · ok.&#160;27&#160;s</span>
   </div>
   <div class="ux-map-dist">
     <strong id="uxAlertDist">400</strong>
@@ -473,7 +469,6 @@ header .store-badge img {
 <div aria-hidden="true" class="ux-device-home"></div>
 </div>
 </div>
-<p class="ux-demo-note">Wizualizacja koncepcyjna · wczesny alert ioio na tle mapy nawigacji</p>
 </div></div></section>
 <section class="block problem" id="problem"><div class="wrap"><div class="section-head"><div class="eyebrow">Znasz tę sytuację?</div><h2>Syrena coraz głośniejsza. A Ty nadal nie wiesz, co zrobić.</h2><p>Słyszysz syrenę, ale nie wiesz, skąd nadjeżdża pojazd. Patrzysz w lusterka, rozglądasz się i obserwujesz innych kierowców. Nie wiesz, czy jechać dalej, zwolnić, czy zmienić pas. A syrena jest coraz głośniejsza.</p></div><div class="problem-grid"><article class="panel"><div aria-hidden="true" class="problem-icon">01 / WYZWANIE</div><h3>Co dzieje się dziś?</h3><p>W kilka sekund próbujesz odpowiedzieć na wiele pytań:</p><ul><li>Skąd nadjeżdża pojazd i jak daleko jest?</li><li>Czy to jeden pojazd, czy kilka?</li><li>Czy porusza się Twoim pasem?</li><li>Czy wyminie Cię z lewej, czy z prawej strony?</li><li>Czy za chwilę zmieni trasę?</li></ul></article><article class="panel answer"><div aria-hidden="true" class="problem-icon">02 / ROZWIĄZANIE</div><h3>Wyobraź sobie, że wiesz wcześniej.</h3><p>Wyobraź sobie, że dowiadujesz się o nadjeżdżającej karetce, zanim jeszcze ją zobaczysz lub usłyszysz. Wiesz, z której strony nadjeżdża, i masz więcej czasu, by bezpiecznie zrobić jej miejsce.</p><p>Wcześniejsze ostrzeżenie pomaga uniknąć nerwowych manewrów — gwałtownego hamowania, nagłej zmiany pasa i sytuacji, w których łatwo o kolizję lub uszkodzenie samochodu.</p><p><strong>Ty reagujesz bezpieczniej. Służby mają większą szansę dotrzeć na czas.</strong></p></article></div></div></section>
 <section class="block" id="korzysci"><div class="wrap"><div class="section-head center"><div class="eyebrow">Dlaczego ioio?</div><h2>Twój spokój. Szybszy przejazd służb.</h2></div><div class="feature-grid"><article class="feature"><span class="num">01</span><h3>Wiesz, z której strony nadjeżdża pojazd</h3><p>Nie musisz zgadywać, czy karetka nadjeżdża z tyłu, z naprzeciwka czy z bocznej ulicy.</p></article><article class="feature"><span class="num">02</span><h3>Chronisz siebie i swój samochód</h3><p>Wcześniejszy sygnał daje więcej czasu na reakcję i ogranicza ryzyko gwałtownego hamowania, kolizji lub uszkodzenia pojazdu.</p></article><article class="feature"><span class="num">03</span><h3>Pomagasz ratować życie</h3><p>Im wcześniej kierowcy wiedzą o nadjeżdżającej karetce, tym szybciej mogą zrobić jej miejsce. A w ratowaniu życia liczy się każda sekunda.</p></article></div><div class="center-cta"><div aria-label="Wybierz sklep z aplikacjami" class="store-links"><button aria-label="Pobierz z App Store" class="store-badge" data-download="benefits" type="button"><img alt="Pobierz z App Store" src="Pobierz-z-App-Store.png"/></button><button aria-label="Pobierz z Google Play" class="store-badge" data-download="benefits" type="button"><img alt="Pobierz z Google Play" src="android-download.png"/></button></div></div></div></section>
@@ -781,7 +776,7 @@ header .store-badge img {
         }
 
         if (isClear) {
-          if (alertKickerEl) alertKickerEl.textContent = 'DROGA WOLNA · IOIO';
+          if (alertKickerEl) alertKickerEl.textContent = 'ioio · Droga wolna';
           if (alertTitleEl) alertTitleEl.textContent = 'Karetka przejechała';
           alertEtaEl.textContent = 'Możesz spokojnie jechać dalej';
         } else {
@@ -790,12 +785,12 @@ header .store-badge img {
           const etaSec = Math.max(1, Math.round(clampedGap / closingSpeedMps));
           const progress = clamp01((startGap - clampedGap) / startGap);
 
-          if (alertKickerEl) alertKickerEl.textContent = 'ALERT IOIO';
+          if (alertKickerEl) alertKickerEl.textContent = 'ioio · Alert';
           if (alertTitleEl) alertTitleEl.textContent = 'Karetka za Tobą';
           alertDistEl.textContent = String(displayDist);
           mapAmbDistEl.textContent = displayDist + ' m ↑';
           if (alertProgressEl) alertProgressEl.style.width = (10 + progress * 90).toFixed(1) + '%';
-          alertEtaEl.textContent = '↑ Zbliża się · ok.\u00a0' + etaSec + '\u00a0s';
+          alertEtaEl.textContent = 'Zbliża się · ok.\u00a0' + etaSec + '\u00a0s';
         }
       }
 
