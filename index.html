@@ -193,7 +193,9 @@ header .store-badge img {
 .ux-map-progress-fill{height:100%;width:12%;background:rgba(255,255,255,.92);border-radius:0 2px 2px 0}
 .ux-map-icon-wrap{width:44px;height:44px;flex:none;border-radius:50%;background:#ffffff;box-shadow:0 2px 6px rgba(0,0,0,.16);display:grid;place-items:center;transition:background .35s ease,box-shadow .35s ease}
 .ux-map-alert.is-clear .ux-map-icon-wrap{background:#e6f4ea;box-shadow:none}
-.ux-map-icon-wrap svg{width:32px;height:auto;display:block}
+@keyframes uxSirenPulse{0%,100%{opacity:1}50%{opacity:.28}}
+.ux-siren-rays{animation:uxSirenPulse .9s ease-in-out infinite}
+.ux-map-icon-wrap svg{width:27px;height:27px;display:block}
 .ux-map-icon-check{display:none!important;width:22px!important;height:22px!important;color:#188038}
 .ux-map-alert.is-clear .ux-map-icon-amb{display:none!important}
 .ux-map-alert.is-clear .ux-map-icon-check{display:block!important}
@@ -236,7 +238,7 @@ header .store-badge img {
   .ux-gmaps-nav{top:34px;left:9px;right:9px;padding:8px 10px}
   .ux-map-alert{top:94px;left:9px;right:9px;padding:10px 10px 12px;gap:9px}
   .ux-map-icon-wrap{width:40px;height:40px}
-  .ux-map-icon-wrap svg{width:30px}
+  .ux-map-icon-wrap svg{width:25px;height:25px}
   .ux-map-copy strong{font-size:.93rem}
   .ux-map-eta{font-size:.69rem}
   .ux-map-dist{padding:5px 8px;min-width:52px}
@@ -425,17 +427,17 @@ header .store-badge img {
 
 <div class="ux-map-alert is-hidden" id="uxAlertCard">
   <span class="ux-map-icon-wrap">
-    <svg class="ux-map-icon-amb" aria-label="Karetka ze światłami" role="img" viewBox="0 0 80 56">
-      <rect x="18" y="6" width="12" height="6" rx="2" fill="#ff3b5c" class="ux-beacon-red"/>
-      <rect x="31" y="6" width="12" height="6" rx="2" fill="#2e94ff" class="ux-beacon-blue"/>
-      <rect x="7" y="14" width="45" height="27" rx="6" fill="#ffffff" stroke="#3d5563" stroke-width="2"/>
-      <path d="M51 21H63L74 31V41H51Z" fill="#f5f9fb" stroke="#3d5563" stroke-linejoin="round" stroke-width="2"/>
-      <path d="M55 24H62L69 31H55Z" fill="#77bde3"/>
-      <rect x="11" y="18" width="12" height="12" rx="2.5" fill="#e63952"/>
-      <path d="M17 20V28M13 24H21" stroke="#ffffff" stroke-linecap="round" stroke-width="2.4"/>
-      <path d="M27 33H47" stroke="#e63952" stroke-linecap="round" stroke-width="3"/>
-      <circle cx="21" cy="43" r="6.5" fill="#253642" stroke="#ffffff" stroke-width="2"/>
-      <circle cx="60" cy="43" r="6.5" fill="#253642" stroke="#ffffff" stroke-width="2"/>
+    <svg class="ux-map-icon-amb" aria-label="Sygnał pojazdu uprzywilejowanego" role="img" viewBox="0 0 36 36" fill="none">
+      <g class="ux-siren-rays" stroke="#d93025" stroke-width="2.4" stroke-linecap="round">
+        <path d="M18 5V8.2"/>
+        <path d="M8.6 9.2L10.9 11.5"/>
+        <path d="M27.4 9.2L25.1 11.5"/>
+        <path d="M4.6 18.2H7.8"/>
+        <path d="M28.2 18.2H31.4"/>
+      </g>
+      <path d="M11 25.5V18a7 7 0 0 1 14 0v7.5H11Z" fill="#d93025"/>
+      <path d="M14.3 18.4a3.7 3.7 0 0 1 2.7-3.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+      <rect x="8.5" y="25.5" width="19" height="4.2" rx="2" fill="#3c4043"/>
     </svg>
     <svg class="ux-map-icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
   </span>
