@@ -140,12 +140,12 @@ header .store-badge img {
 .ux-demo{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding:12px 0 10px;gap:0;position:relative}
 .ux-demo::before{content:"";position:absolute;inset:6% 8%;border-radius:50%;background:radial-gradient(circle,#15d5d8 0%,rgba(235,77,98,.26) 52%,transparent 74%);opacity:.16;filter:blur(78px);pointer-events:none}
 .ux-device{position:relative;z-index:1;width:min(368px,100%);padding:10px;border:1.5px solid #4d6c7a;border-radius:50px;background:linear-gradient(155deg,#1a262d 0%,#05090c 36%,#0c151a 100%);box-shadow:0 32px 90px rgba(0,0,0,.72),0 0 60px rgba(51,216,219,.1),inset 0 1px 1px rgba(255,255,255,.22),inset 0 -1px 2px rgba(0,0,0,.8);box-sizing:border-box;will-change:transform}
-.ux-device.is-vibrating{animation:uxHapticBuzz .85s ease-out 1}
+.ux-device.is-vibrating{animation:uxHapticBuzz .95s ease-out 2}
 .ux-vibe-wave{position:absolute;top:98px;width:24px;height:84px;pointer-events:none;opacity:0;z-index:0}
 .ux-vibe-wave-l{left:-24px}
 .ux-vibe-wave-r{right:-24px}
-.ux-device.is-vibrating .ux-vibe-wave-l{animation:uxVibeWaveL .95s ease-out 1}
-.ux-device.is-vibrating .ux-vibe-wave-r{animation:uxVibeWaveR .95s ease-out 1}
+.ux-device.is-vibrating .ux-vibe-wave-l{animation:uxVibeWaveL 1.05s ease-out 2}
+.ux-device.is-vibrating .ux-vibe-wave-r{animation:uxVibeWaveR 1.05s ease-out 2}
 .ux-device::before,.ux-device::after{content:"";position:absolute;width:3px;border-radius:2px;background:#374f5b;pointer-events:none}
 .ux-device::before{left:-4px;top:118px;height:38px;box-shadow:0 48px 0 #374f5b}
 .ux-device::after{right:-4px;top:148px;height:62px}
@@ -182,7 +182,7 @@ header .store-badge img {
 
 .ux-map-alert{position:absolute;z-index:6;top:101px;left:10px;right:10px;display:flex;align-items:center;gap:10px;padding:12px 12px 14px 11px;border-radius:19px;background:linear-gradient(155deg,rgba(14,29,39,.985),rgba(7,17,24,.985));border:2px solid #ff4d6a;border-left:5px solid #ff3b5c;box-shadow:0 18px 40px rgba(0,0,0,.52),0 0 0 3px rgba(255,77,106,.2),inset 0 1px 0 rgba(255,255,255,.14);color:#f4fcfd;backdrop-filter:blur(14px);overflow:hidden;opacity:1;transform:translateY(0) scale(1);transition:opacity .42s ease,transform .42s cubic-bezier(.22,1,.36,1),background .45s ease,border-color .45s ease,box-shadow .45s ease}
 .ux-map-alert.is-hidden{opacity:0;transform:translateY(-14px) scale(.97);pointer-events:none}
-.ux-map-alert.is-arriving{animation:uxAlertFlash .95s ease-out 1}
+.ux-map-alert.is-arriving{animation:uxAlertFlash 1.05s ease-out 2}
 .ux-map-alert.is-clear{background:linear-gradient(155deg,rgba(8,37,30,.985),rgba(6,24,20,.985));border-color:#34d399;border-left-color:#22c55e;box-shadow:0 18px 38px rgba(4,28,22,.48),0 0 0 3px rgba(52,211,153,.2),inset 0 1px 0 rgba(167,243,208,.18)}
 .ux-map-progress{position:absolute;left:0;right:0;bottom:0;height:3.5px;background:rgba(255,255,255,.1);transition:opacity .35s ease}
 .ux-map-alert.is-clear .ux-map-progress{opacity:0}
@@ -729,7 +729,7 @@ header .store-badge img {
 
         const alertActive = tSec >= introSec && tSec < dismissSec;
         const isClear = tSec >= clearBannerSec;
-        const isBuzzing = !reducedMotion && tSec >= introSec && tSec < introSec + 1.05;
+        const isBuzzing = !reducedMotion && tSec >= introSec && tSec < introSec + 2.25;
         alertCardEl.classList.toggle('is-hidden', !alertActive);
         alertCardEl.classList.toggle('is-clear', isClear);
         alertCardEl.classList.toggle('is-arriving', isBuzzing);
