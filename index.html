@@ -141,11 +141,14 @@ header .store-badge img {
 .ux-demo::before{content:"";position:absolute;inset:6% 8%;border-radius:50%;background:radial-gradient(circle,#15d5d8 0%,rgba(235,77,98,.26) 52%,transparent 74%);opacity:.16;filter:blur(78px);pointer-events:none}
 .ux-device{position:relative;z-index:1;width:min(368px,100%);padding:10px;border:1.5px solid #4d6c7a;border-radius:50px;background:linear-gradient(155deg,#1a262d 0%,#05090c 36%,#0c151a 100%);box-shadow:0 32px 90px rgba(0,0,0,.72),0 0 60px rgba(51,216,219,.1),inset 0 1px 1px rgba(255,255,255,.22),inset 0 -1px 2px rgba(0,0,0,.8);box-sizing:border-box;will-change:transform}
 .ux-device.is-vibrating{animation:uxHapticBuzz .95s ease-out 2}
+.ux-device.is-vibrating-short{animation:uxHapticBuzzShort .55s ease-out 1}
 .ux-vibe-wave{position:absolute;top:98px;width:24px;height:84px;pointer-events:none;opacity:0;z-index:0}
 .ux-vibe-wave-l{left:-24px}
 .ux-vibe-wave-r{right:-24px}
 .ux-device.is-vibrating .ux-vibe-wave-l{animation:uxVibeWaveL 1.05s ease-out 2}
 .ux-device.is-vibrating .ux-vibe-wave-r{animation:uxVibeWaveR 1.05s ease-out 2}
+.ux-device.is-vibrating-short .ux-vibe-wave-l{animation:uxVibeWaveL .6s ease-out 1}
+.ux-device.is-vibrating-short .ux-vibe-wave-r{animation:uxVibeWaveR .6s ease-out 1}
 .ux-device::before,.ux-device::after{content:"";position:absolute;width:3px;border-radius:2px;background:#374f5b;pointer-events:none}
 .ux-device::before{left:-4px;top:118px;height:38px;box-shadow:0 48px 0 #374f5b}
 .ux-device::after{right:-4px;top:148px;height:62px}
@@ -161,9 +164,10 @@ header .store-badge img {
 @keyframes uxFlowUp{from{stroke-dashoffset:26}to{stroke-dashoffset:0}}
 @keyframes uxPulseRing{0%{transform:scale(.78);opacity:.65}75%{transform:scale(1.75);opacity:0}100%{transform:scale(1.75);opacity:0}}
 @keyframes uxHapticBuzz{0%,100%{transform:translate3d(0,0,0)}7%{transform:translate3d(-3px,0,0) rotate(-.3deg)}14%{transform:translate3d(3px,0,0) rotate(.3deg)}21%{transform:translate3d(-2.5px,0,0) rotate(-.2deg)}28%{transform:translate3d(2px,0,0) rotate(.18deg)}35%,48%{transform:translate3d(0,0,0)}55%{transform:translate3d(-3px,0,0) rotate(-.3deg)}62%{transform:translate3d(3px,0,0) rotate(.3deg)}69%{transform:translate3d(-2px,0,0) rotate(-.18deg)}76%{transform:translate3d(1.5px,0,0)}84%{transform:translate3d(0,0,0)}}
+@keyframes uxHapticBuzzShort{0%,100%{transform:translate3d(0,0,0)}18%{transform:translate3d(-2.6px,0,0) rotate(-.25deg)}38%{transform:translate3d(2.6px,0,0) rotate(.25deg)}58%{transform:translate3d(-1.8px,0,0) rotate(-.15deg)}78%{transform:translate3d(1.2px,0,0)}}
 @keyframes uxVibeWaveL{0%{opacity:0;transform:translateX(8px) scale(.86)}20%{opacity:.9;transform:translateX(0) scale(1)}50%{opacity:.4;transform:translateX(-3px) scale(1.04)}66%{opacity:.9;transform:translateX(-1px) scale(1.02)}100%{opacity:0;transform:translateX(-10px) scale(1.12)}}
 @keyframes uxVibeWaveR{0%{opacity:0;transform:translateX(-8px) scale(.86)}20%{opacity:.9;transform:translateX(0) scale(1)}50%{opacity:.4;transform:translateX(3px) scale(1.04)}66%{opacity:.9;transform:translateX(1px) scale(1.02)}100%{opacity:0;transform:translateX(10px) scale(1.12)}}
-@keyframes uxAlertFlash{0%{box-shadow:0 6px 20px rgba(32,33,36,.22),0 0 0 0 rgba(217,48,37,.45)}55%{box-shadow:0 6px 20px rgba(32,33,36,.22),0 0 0 8px rgba(217,48,37,0)}100%{box-shadow:0 6px 20px rgba(32,33,36,.22),0 2px 6px rgba(32,33,36,.12)}}
+@keyframes uxAlertFlash{0%{box-shadow:0 8px 22px rgba(197,34,31,.35),0 0 0 0 rgba(217,48,37,.55)}55%{box-shadow:0 8px 22px rgba(197,34,31,.35),0 0 0 9px rgba(217,48,37,0)}100%{box-shadow:0 8px 22px rgba(197,34,31,.32),0 2px 6px rgba(32,33,36,.16)}}
 
 .ux-beacon-red{animation:uxBeaconRed .85s linear infinite}
 .ux-beacon-blue{animation:uxBeaconBlue .85s linear infinite}
@@ -179,30 +183,33 @@ header .store-badge img {
 .ux-gmaps-lanes{display:inline-flex;align-items:center;gap:3px;padding:3px 7px;border-radius:8px;background:rgba(0,0,0,.2);color:rgba(255,255,255,.55);font-size:11px;font-weight:800;line-height:1;flex:none}
 .ux-gmaps-lanes .active{color:#ffffff}
 
-.ux-map-alert{position:absolute;z-index:6;top:102px;left:11px;right:11px;display:flex;align-items:center;gap:11px;padding:11px 12px 13px;border-radius:18px;background:#ffffff;border:1px solid #dadce0;box-shadow:0 6px 20px rgba(32,33,36,.22),0 2px 6px rgba(32,33,36,.12);color:#202124;overflow:hidden;opacity:1;transform:translateY(0) scale(1);transition:opacity .38s ease,transform .38s cubic-bezier(.22,1,.36,1),border-color .35s ease,box-shadow .35s ease}
+.ux-map-alert{position:absolute;z-index:6;top:102px;left:11px;right:11px;display:flex;align-items:center;gap:11px;padding:11px 12px 13px;border-radius:16px;background:linear-gradient(180deg,#d93025,#c5221f);border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 22px rgba(197,34,31,.32),0 2px 6px rgba(32,33,36,.16);color:#ffffff;overflow:hidden;opacity:1;transform:translateY(0) scale(1);transition:opacity .38s ease,transform .38s cubic-bezier(.22,1,.36,1),background .4s ease,border-color .4s ease,box-shadow .4s ease,color .4s ease}
 .ux-map-alert.is-hidden{opacity:0;transform:translateY(-12px) scale(.98);pointer-events:none}
 .ux-map-alert.is-arriving{animation:uxAlertFlash 1.05s ease-out 2}
-.ux-map-alert.is-clear{border-color:#ceead6}
-.ux-map-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:#f1f3f4;transition:opacity .3s ease}
+.ux-map-alert.is-pulse-short{animation:uxAlertFlash .6s ease-out 1}
+.ux-map-alert.is-clear{background:#ffffff;border-color:#ceead6;box-shadow:0 6px 18px rgba(32,33,36,.18),0 2px 5px rgba(32,33,36,.1);color:#202124}
+.ux-map-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(0,0,0,.2);transition:opacity .3s ease}
 .ux-map-alert.is-clear .ux-map-progress{opacity:0}
-.ux-map-progress-fill{height:100%;width:12%;background:#d93025;border-radius:0 2px 2px 0}
-.ux-map-icon-wrap{width:44px;height:44px;flex:none;border-radius:50%;background:#fce8e6;display:grid;place-items:center;transition:background .35s ease}
-.ux-map-alert.is-clear .ux-map-icon-wrap{background:#e6f4ea}
+.ux-map-progress-fill{height:100%;width:12%;background:rgba(255,255,255,.92);border-radius:0 2px 2px 0}
+.ux-map-icon-wrap{width:44px;height:44px;flex:none;border-radius:50%;background:#ffffff;box-shadow:0 2px 6px rgba(0,0,0,.16);display:grid;place-items:center;transition:background .35s ease,box-shadow .35s ease}
+.ux-map-alert.is-clear .ux-map-icon-wrap{background:#e6f4ea;box-shadow:none}
 .ux-map-icon-wrap svg{width:32px;height:auto;display:block}
 .ux-map-icon-check{display:none!important;width:22px!important;height:22px!important;color:#188038}
 .ux-map-alert.is-clear .ux-map-icon-amb{display:none!important}
 .ux-map-alert.is-clear .ux-map-icon-check{display:block!important}
 .ux-map-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-.ux-map-kicker{display:inline-flex;align-items:center;gap:5px;font-size:.66rem;letter-spacing:.01em;font-weight:650;color:#d93025;transition:color .35s ease}
+.ux-map-kicker{display:inline-flex;align-items:center;gap:5px;font-size:.66rem;letter-spacing:.01em;font-weight:650;color:rgba(255,255,255,.9);transition:color .35s ease}
 .ux-map-alert.is-clear .ux-map-kicker{color:#188038}
 .ux-map-kicker img{width:14px;height:14px;border-radius:4px;display:block;flex:none}
 .ux-live-dot{display:none}
-.ux-map-copy strong{font-size:1.01rem;line-height:1.18;font-weight:750;color:#202124;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ux-map-eta{font-size:.75rem;color:#5f6368;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ux-map-dist{flex:none;padding:6px 10px;border-radius:12px;background:#fce8e6;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:58px;transition:background .35s ease}
+.ux-map-copy strong{font-size:1.03rem;line-height:1.16;font-weight:750;color:#ffffff;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .35s ease}
+.ux-map-alert.is-clear .ux-map-copy strong{color:#202124}
+.ux-map-eta{font-size:.75rem;color:rgba(255,255,255,.92);font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .35s ease}
+.ux-map-alert.is-clear .ux-map-eta{color:#5f6368}
+.ux-map-dist{flex:none;padding:6px 10px;border-radius:11px;background:rgba(0,0,0,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:58px;transition:background .35s ease}
 .ux-map-alert.is-clear .ux-map-dist{background:transparent;padding:0;min-width:32px}
-.ux-map-dist strong{font-size:1.42rem;line-height:1;font-weight:800;letter-spacing:-.035em;color:#c5221f;font-variant-numeric:tabular-nums}
-.ux-map-dist span{font-size:.66rem;font-weight:700;color:#c5221f;margin-top:2px}
+.ux-map-dist strong{font-size:1.48rem;line-height:1;font-weight:800;letter-spacing:-.035em;color:#ffffff;font-variant-numeric:tabular-nums}
+.ux-map-dist span{font-size:.67rem;font-weight:700;color:rgba(255,255,255,.88);margin-top:2px}
 .ux-map-clear-badge{display:none;width:30px;height:30px;border-radius:50%;background:#e6f4ea;color:#188038;place-items:center;font-size:15px;font-weight:800}
 .ux-map-alert.is-clear .ux-map-dist strong,.ux-map-alert.is-clear .ux-map-dist span{display:none}
 .ux-map-alert.is-clear .ux-map-clear-badge{display:grid}
@@ -687,6 +694,7 @@ header .store-badge img {
       const closingSpeedMps = ambSpeedMps - driverSpeedMps; // 15.0 m/s -> 1:1 sekundy
       const startGap = 400;         // 400 m / 15 m/s = 26.7 s realnego czasu
       const introSec = 2.5;         // najpierw sama czysta nawigacja
+      const pillGoneSec = introSec + (startGap - 65) / closingSpeedMps; // moment zniknięcia etykiety dystansu na mapie (~24.83 s)
       const passSec = introSec + startGap / closingSpeedMps; // ~29.17 s
       const clearBannerSec = passSec + 1.0; // ~30.17 s (karetka minęła -> zielony baner)
       const dismissSec = clearBannerSec + 4.0; // ~34.17 s (baner i TY znikają)
@@ -725,10 +733,15 @@ header .store-badge img {
         const alertActive = tSec >= introSec && tSec < dismissSec;
         const isClear = tSec >= clearBannerSec;
         const isBuzzing = !reducedMotion && tSec >= introSec && tSec < introSec + 2.25;
+        const isShortBuzz = !reducedMotion && tSec >= pillGoneSec && tSec < pillGoneSec + 0.68;
         alertCardEl.classList.toggle('is-hidden', !alertActive);
         alertCardEl.classList.toggle('is-clear', isClear);
         alertCardEl.classList.toggle('is-arriving', isBuzzing);
-        if (deviceEl) deviceEl.classList.toggle('is-vibrating', isBuzzing);
+        alertCardEl.classList.toggle('is-pulse-short', isShortBuzz);
+        if (deviceEl) {
+          deviceEl.classList.toggle('is-vibrating', isBuzzing);
+          deviceEl.classList.toggle('is-vibrating-short', isShortBuzz);
+        }
 
         // Etykieta TY pojawia się dopiero wraz z alertem i znika razem z nim.
         if (driverLabelEl) {
