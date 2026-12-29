@@ -167,85 +167,79 @@ header .store-badge img {
 @keyframes uxHapticBuzzShort{0%,100%{transform:translate3d(0,0,0)}18%{transform:translate3d(-2.6px,0,0) rotate(-.25deg)}38%{transform:translate3d(2.6px,0,0) rotate(.25deg)}58%{transform:translate3d(-1.8px,0,0) rotate(-.15deg)}78%{transform:translate3d(1.2px,0,0)}}
 @keyframes uxVibeWaveL{0%{opacity:0;transform:translateX(8px) scale(.86)}20%{opacity:.9;transform:translateX(0) scale(1)}50%{opacity:.4;transform:translateX(-3px) scale(1.04)}66%{opacity:.9;transform:translateX(-1px) scale(1.02)}100%{opacity:0;transform:translateX(-10px) scale(1.12)}}
 @keyframes uxVibeWaveR{0%{opacity:0;transform:translateX(-8px) scale(.86)}20%{opacity:.9;transform:translateX(0) scale(1)}50%{opacity:.4;transform:translateX(3px) scale(1.04)}66%{opacity:.9;transform:translateX(1px) scale(1.02)}100%{opacity:0;transform:translateX(10px) scale(1.12)}}
-@keyframes uxAlertFlash{0%{box-shadow:0 8px 22px rgba(197,34,31,.35),0 0 0 0 rgba(217,48,37,.55)}55%{box-shadow:0 8px 22px rgba(197,34,31,.35),0 0 0 9px rgba(217,48,37,0)}100%{box-shadow:0 8px 22px rgba(197,34,31,.32),0 2px 6px rgba(32,33,36,.16)}}
+@keyframes uxAlertFlash{0%{box-shadow:0 1px 3px rgba(0,0,0,.24),0 0 0 0 rgba(217,48,37,.5)}55%{box-shadow:0 1px 3px rgba(0,0,0,.24),0 0 0 8px rgba(217,48,37,0)}100%{box-shadow:0 1px 3px rgba(0,0,0,.24),0 4px 10px rgba(0,0,0,.14)}}
 
 .ux-beacon-red{animation:uxBeaconRed .85s linear infinite}
 .ux-beacon-blue{animation:uxBeaconBlue .85s linear infinite}
 .ux-flow-line{stroke-dasharray:6 7;animation:uxFlowUp .75s linear infinite}
 .ux-pulse-ring{transform-origin:center;transform-box:fill-box;animation:uxPulseRing 1.9s ease-out infinite}
 
+.ux-screen{font-family:"Google Sans",Roboto,"Helvetica Neue",Arial,sans-serif}
 .ux-street-map{width:100%;height:100%;display:block}
-.ux-gmaps-nav{position:absolute;z-index:5;top:40px;left:11px;right:11px;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:16px;background:linear-gradient(180deg,#0f7b4f,#0b6b43);color:#ffffff;box-shadow:0 6px 18px rgba(8,44,29,.28)}
-.ux-gmaps-turn{width:28px;height:28px;flex:none;display:grid;place-items:center}
-.ux-gmaps-nav-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-.ux-gmaps-nav-copy strong{font-size:.98rem;line-height:1.1;font-weight:800;letter-spacing:-.01em}
-.ux-gmaps-nav-copy small{font-size:.71rem;line-height:1.2;color:#d6f5e8;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ux-gmaps-lanes{display:inline-flex;align-items:center;gap:3px;padding:3px 7px;border-radius:8px;background:rgba(0,0,0,.2);color:rgba(255,255,255,.55);font-size:11px;font-weight:800;line-height:1;flex:none}
-.ux-gmaps-lanes .active{color:#ffffff}
+.ux-gmaps-nav{position:absolute;z-index:5;top:42px;left:10px;right:10px;display:flex;align-items:center;gap:12px;min-height:66px;padding:10px 16px 10px 12px;border-radius:14px;background:#0b6157;color:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,.24),0 4px 10px rgba(0,0,0,.14);box-sizing:border-box}
+.ux-gmaps-turn{width:40px;flex:none;display:flex;flex-direction:column;align-items:center;gap:2px}
+.ux-gmaps-turn svg{display:block}
+.ux-gmaps-turn small{font-size:.74rem;line-height:1;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ux-gmaps-nav-copy{flex:1;min-width:0;display:flex;align-items:baseline;gap:5px;white-space:nowrap;overflow:hidden}
+.ux-gmaps-nav-copy span{font-size:.82rem;font-weight:400;opacity:.92}
+.ux-gmaps-nav-copy strong{font-size:1.28rem;line-height:1.15;font-weight:500;letter-spacing:0;overflow:hidden;text-overflow:ellipsis}
 
-.ux-map-alert{position:absolute;z-index:6;top:102px;left:11px;right:11px;display:flex;align-items:center;gap:11px;padding:11px 12px 13px;border-radius:16px;background:linear-gradient(180deg,#d93025,#c5221f);border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 22px rgba(197,34,31,.32),0 2px 6px rgba(32,33,36,.16);color:#ffffff;overflow:hidden;opacity:1;transform:translateY(0) scale(1);transition:opacity .38s ease,transform .38s cubic-bezier(.22,1,.36,1),background .4s ease,border-color .4s ease,box-shadow .4s ease,color .4s ease}
-.ux-map-alert.is-hidden{opacity:0;transform:translateY(-12px) scale(.98);pointer-events:none}
+.ux-map-alert{position:absolute;z-index:6;top:114px;left:10px;right:10px;display:flex;align-items:center;gap:12px;padding:10px 16px 11px 12px;border-radius:14px;background:#d93025;color:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,.24),0 4px 10px rgba(0,0,0,.14);overflow:hidden;opacity:1;transform:translateY(0);transition:opacity .3s ease,transform .3s cubic-bezier(.2,0,0,1),background .3s ease,color .3s ease}
+.ux-map-alert.is-hidden{opacity:0;transform:translateY(-8px);pointer-events:none}
 .ux-map-alert.is-arriving{animation:uxAlertFlash 1.05s ease-out 2}
 .ux-map-alert.is-pulse-short{animation:uxAlertFlash .6s ease-out 1}
-.ux-map-alert.is-clear{background:#ffffff;border-color:#ceead6;box-shadow:0 6px 18px rgba(32,33,36,.18),0 2px 5px rgba(32,33,36,.1);color:#202124}
-.ux-map-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(0,0,0,.2);transition:opacity .3s ease}
-.ux-map-alert.is-clear .ux-map-progress{opacity:0}
-.ux-map-progress-fill{height:100%;width:12%;background:rgba(255,255,255,.92);border-radius:0 2px 2px 0}
-.ux-map-icon-wrap{width:44px;height:44px;flex:none;border-radius:50%;background:#ffffff;box-shadow:0 2px 6px rgba(0,0,0,.16);display:grid;place-items:center;transition:background .35s ease,box-shadow .35s ease}
-.ux-map-alert.is-clear .ux-map-icon-wrap{background:#e6f4ea;box-shadow:none}
-@keyframes uxSirenPulse{0%,100%{opacity:1}50%{opacity:.28}}
-.ux-siren-rays{animation:uxSirenPulse .9s ease-in-out infinite}
-.ux-map-icon-wrap svg{width:27px;height:27px;display:block}
-.ux-map-icon-check{display:none!important;width:22px!important;height:22px!important;color:#188038}
+.ux-map-alert.is-clear{background:#ffffff;color:#202124}
+.ux-map-icon-wrap{width:40px;height:40px;flex:none;display:grid;place-items:center}
+.ux-map-icon-wrap svg{width:30px;height:30px;display:block}
+.ux-map-icon-check{display:none!important;width:28px!important;height:28px!important;color:#188038}
 .ux-map-alert.is-clear .ux-map-icon-amb{display:none!important}
 .ux-map-alert.is-clear .ux-map-icon-check{display:block!important}
 .ux-map-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-.ux-map-kicker{display:inline-flex;align-items:center;gap:5px;font-size:.66rem;letter-spacing:.01em;font-weight:650;color:rgba(255,255,255,.9);transition:color .35s ease}
-.ux-map-alert.is-clear .ux-map-kicker{color:#188038}
-.ux-map-kicker img{width:14px;height:14px;border-radius:4px;display:block;flex:none}
-.ux-live-dot{display:none}
-.ux-map-copy strong{font-size:1.03rem;line-height:1.16;font-weight:750;color:#ffffff;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .35s ease}
-.ux-map-alert.is-clear .ux-map-copy strong{color:#202124}
-.ux-map-eta{font-size:.75rem;color:rgba(255,255,255,.92);font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .35s ease}
+.ux-map-kicker{display:inline-flex;align-items:center;gap:5px;font-size:.68rem;font-weight:400;color:rgba(255,255,255,.88);transition:color .3s ease}
+.ux-map-alert.is-clear .ux-map-kicker{color:#5f6368}
+.ux-map-kicker img{width:13px;height:13px;border-radius:3px;display:block;flex:none}
+.ux-map-copy strong{font-size:1.14rem;line-height:1.2;font-weight:500;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ux-map-eta{font-size:.82rem;color:rgba(255,255,255,.92);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s ease}
 .ux-map-alert.is-clear .ux-map-eta{color:#5f6368}
-.ux-map-dist{flex:none;padding:6px 10px;border-radius:11px;background:rgba(0,0,0,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:58px;transition:background .35s ease}
-.ux-map-alert.is-clear .ux-map-dist{background:transparent;padding:0;min-width:32px}
-.ux-map-dist strong{font-size:1.48rem;line-height:1;font-weight:800;letter-spacing:-.035em;color:#ffffff;font-variant-numeric:tabular-nums}
-.ux-map-dist span{font-size:.67rem;font-weight:700;color:rgba(255,255,255,.88);margin-top:2px}
-.ux-map-clear-badge{display:none;width:30px;height:30px;border-radius:50%;background:#e6f4ea;color:#188038;place-items:center;font-size:15px;font-weight:800}
-.ux-map-alert.is-clear .ux-map-dist strong,.ux-map-alert.is-clear .ux-map-dist span{display:none}
-.ux-map-alert.is-clear .ux-map-clear-badge{display:grid}
 
-.ux-speed-limit{position:absolute;z-index:4;left:12px;bottom:84px;width:34px;height:34px;border-radius:50%;background:#ffffff;border:3.2px solid #d93025;box-shadow:0 4px 12px rgba(10,30,42,.2);display:grid;place-items:center;color:#11181c;font-size:12px;font-weight:900;letter-spacing:-.04em;pointer-events:none}
-.ux-gmaps-fab-stack{position:absolute;z-index:4;right:12px;bottom:84px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
-.ux-gmaps-fab{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.96);border:1px solid #d4dde0;box-shadow:0 4px 12px rgba(10,30,42,.18);display:grid;place-items:center;color:#3c4043}
+.ux-speed-limit{position:absolute;z-index:4;left:12px;bottom:104px;width:36px;height:36px;border-radius:50%;background:#ffffff;border:3.5px solid #d93025;box-shadow:0 1px 3px rgba(60,64,67,.3),0 4px 8px rgba(60,64,67,.15);display:grid;place-items:center;color:#202124;font-size:13px;font-weight:700;letter-spacing:-.03em;pointer-events:none;box-sizing:border-box}
+.ux-gmaps-fab-stack{position:absolute;z-index:4;right:12px;bottom:104px;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.ux-gmaps-fab{width:40px;height:40px;border-radius:50%;background:#ffffff;box-shadow:0 1px 3px rgba(60,64,67,.3),0 4px 8px rgba(60,64,67,.15);display:grid;place-items:center;color:#3c4043}
 
-.ux-gmaps-bar{position:absolute;z-index:4;left:11px;right:11px;bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:22px;background:rgba(255,255,255,.98);border:1px solid #d7dfe2;box-shadow:0 8px 24px rgba(10,30,42,.18);color:#172b35}
-.ux-gmaps-btn{width:34px;height:34px;border-radius:50%;background:#f1f3f4;color:#3c4043;display:grid;place-items:center;flex:none}
-.ux-gmaps-eta{display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center}
-.ux-gmaps-eta strong{font-size:1.08rem;line-height:1.1;color:#188038;font-weight:850;letter-spacing:-.01em}
-.ux-gmaps-eta small{font-size:.73rem;color:#5f6368;font-weight:600;font-variant-numeric:tabular-nums}
+.ux-gmaps-bar{position:absolute;z-index:4;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 16px 26px;border-radius:20px 20px 0 0;background:#ffffff;box-shadow:0 -1px 3px rgba(60,64,67,.12),0 -4px 12px rgba(60,64,67,.1);color:#202124}
+.ux-gmaps-bar::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:32px;height:4px;border-radius:2px;background:#dadce0}
+.ux-gmaps-btn{width:44px;height:44px;border-radius:50%;background:#f1f3f4;display:grid;place-items:center;flex:none}
+.ux-gmaps-eta{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.ux-gmaps-eta strong{font-size:1.32rem;line-height:1.1;color:#188038;font-weight:500}
+.ux-gmaps-eta small{font-size:.8rem;color:#5f6368;font-weight:400;font-variant-numeric:tabular-nums}
+.ux-gmaps-end{flex:none;padding:11px 18px;border-radius:999px;background:#d93025;color:#ffffff;font-size:.88rem;font-weight:500;line-height:1}
 
-.ux-device-home{position:absolute;z-index:8;bottom:7px;left:50%;transform:translateX(-50%);height:4px;width:92px;background:#2f434c;border-radius:4px;opacity:.42;pointer-events:none}
+.ux-device-home{position:absolute;z-index:8;bottom:7px;left:50%;transform:translateX(-50%);height:4px;width:92px;background:#202124;border-radius:4px;opacity:.5;pointer-events:none}
+.ux-scenario-tabs{position:relative;z-index:2;display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:14px auto 0;border-radius:999px;background:#0c1c24;border:1px solid rgba(155,215,229,.22);width:min(368px,100%)}
+.ux-scenario-tab{border:1px solid transparent;border-radius:999px;background:transparent;color:#a8c1ca;padding:9px 12px;font-size:.8rem;font-weight:750;line-height:1.2;white-space:nowrap;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.ux-scenario-tab:hover{color:#e6f7fa}
+.ux-scenario-tab[aria-pressed="true"]{background:#144650;border-color:rgba(71,234,240,.58);color:#f2ffff;box-shadow:0 2px 10px rgba(0,0,0,.22)}
 
-@media(max-width:760px){.ux-demo{padding:24px 0 0}.ux-device{width:min(365px,100%)}}
+@media(max-width:760px){.ux-demo{padding:24px 0 0}.ux-device{width:min(365px,100%)}.ux-scenario-tabs{width:min(365px,100%)}}
 @media(max-width:460px){.ux-vibe-wave{display:none}}
 @media(max-width:420px){
   .ux-device{width:min(328px,100%);padding:8px;border-radius:43px}
+  .ux-scenario-tabs{width:min(328px,100%)}
+  .ux-scenario-tab{font-size:.74rem;padding:8px 8px}
   .ux-device-notch{top:14px;width:74px;height:18px}
   .ux-device-body{height:604px;border-radius:35px}
   .ux-statusbar{top:10px;left:18px;right:16px}
-  .ux-gmaps-nav{top:34px;left:9px;right:9px;padding:8px 10px}
-  .ux-map-alert{top:94px;left:9px;right:9px;padding:10px 10px 12px;gap:9px}
-  .ux-map-icon-wrap{width:40px;height:40px}
-  .ux-map-icon-wrap svg{width:25px;height:25px}
-  .ux-map-copy strong{font-size:.93rem}
-  .ux-map-eta{font-size:.69rem}
-  .ux-map-dist{padding:5px 8px;min-width:52px}
-  .ux-map-dist strong{font-size:1.28rem}
-  .ux-speed-limit{left:10px;bottom:78px;width:30px;height:30px;font-size:11px;border-width:2.8px}
-  .ux-gmaps-fab-stack{right:10px;bottom:78px}
-  .ux-gmaps-bar{left:9px;right:9px;bottom:16px;padding:9px 11px}
+  .ux-gmaps-nav{top:36px;left:8px;right:8px;min-height:60px;padding:9px 12px 9px 10px}
+  .ux-gmaps-nav-copy strong{font-size:1.12rem}
+  .ux-map-alert{top:102px;left:8px;right:8px;padding:9px 12px 10px 10px;gap:10px}
+  .ux-map-copy strong{font-size:1.02rem}
+  .ux-map-eta{font-size:.76rem}
+  .ux-speed-limit{left:10px;bottom:96px;width:32px;height:32px;font-size:12px;border-width:3px}
+  .ux-gmaps-fab-stack{right:10px;bottom:96px;gap:8px}
+  .ux-gmaps-fab{width:36px;height:36px}
+  .ux-gmaps-bar{padding:14px 12px 24px}
+  .ux-gmaps-btn{width:40px;height:40px}
+  .ux-gmaps-end{padding:10px 15px}
 }
 @media(prefers-reduced-motion:reduce){.ux-demo *{animation:none!important;transition:none!important}}
 </style>
@@ -276,38 +270,22 @@ header .store-badge img {
 <div class="ux-screen ux-map-screen">
 <svg aria-hidden="true" class="ux-street-map" preserveAspectRatio="xMidYMid slice" viewBox="0 0 320 620" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="uxHeadingCone" x1="0" x2="0" y1="1" y2="0">
-      <stop offset="0%" stop-color="#1a73e8" stop-opacity=".36"/>
-      <stop offset="100%" stop-color="#1a73e8" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="uxAmbBeam" x1="0" x2="0" y1="1" y2="0">
-      <stop offset="0%" stop-color="#ff3b5c" stop-opacity=".28"/>
-      <stop offset="100%" stop-color="#ff3b5c" stop-opacity="0"/>
-    </linearGradient>
     <filter id="uxSoftShadow" x="-35%" y="-35%" width="170%" height="170%">
-      <feDropShadow dx="0" dy="2" stdDeviation="2.8" flood-color="#0b2230" flood-opacity=".26"/>
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#3c4043" flood-opacity=".35"/>
     </filter>
   </defs>
 
-  <!-- 1. Tło mapy (paleta Google Maps) -->
+  <!-- Tło mapy (paleta Google Maps) -->
   <rect width="320" height="620" fill="#f1f3f4"/>
 
-  <!-- 2. Parki i tereny zielone (Park Marcinkowskiego + skwer) -->
-  <g>
-    <path d="M-14 118H122V222H-14Z" fill="#ceead6"/>
-    <path d="M-4 218C22 192 52 184 92 146M28 124C44 152 58 170 86 218" fill="none" stroke="#e6f4ea" stroke-width="3.6" stroke-linecap="round"/>
-    <circle cx="24" cy="166" r="10" fill="#bce2c6"/>
-    <circle cx="88" cy="186" r="12" fill="#bce2c6"/>
-    <circle cx="54" cy="144" r="9" fill="#bce2c6"/>
-    <rect x="200" y="466" width="54" height="84" rx="8" fill="#ceead6"/>
-    <path d="M206 540C220 518 234 500 248 476" fill="none" stroke="#e6f4ea" stroke-width="3" stroke-linecap="round"/>
+  <!-- Tereny zielone -->
+  <g fill="#c8e6c9">
+    <path d="M-14 118H124V222H-14Z"/>
+    <rect x="200" y="466" width="54" height="84" rx="2"/>
   </g>
 
-  <!-- 3. Obrysy zabudowy z delikatnym cieniem 2.5D -->
-  <g fill="#dfe3e7">
-    <path d="M14 270H56V322H14Z M66 270H118V300H94V322H66Z M14 362H118V394H58V414H14Z M202 152H264V218H236V188H202Z M202 270H258V330H202Z M202 344H255V414H202Z M76 468H120V542H76Z M-6 468H44V536H-6Z"/>
-  </g>
-  <g fill="#e8eaed" stroke="#dadce0" stroke-width="1" stroke-linejoin="round">
+  <!-- Zabudowa -->
+  <g fill="#e5e8eb" stroke="#d5dade" stroke-width="1" stroke-linejoin="round">
     <path d="M12 268H54V320H12Z"/>
     <path d="M64 268H116V298H92V320H64Z"/>
     <path d="M12 360H116V392H56V412H12Z"/>
@@ -318,94 +296,69 @@ header .store-badge img {
     <path d="M-8 466H42V534H-8Z"/>
   </g>
 
-  <!-- 4. Obramowania WSZYSTKICH dróg pod spodem (gwarantuje idealne łączenie skrzyżowań) -->
-  <g fill="none" stroke="#d2d7dc" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M288 -20L280 242L270 440L264 640" stroke-width="18"/>
-    <path d="M64 440L44 640" stroke-width="18"/>
-    <path d="M-20 342H160" stroke-width="20"/>
-    <path d="M-20 242H340" stroke-width="30"/>
-    <path d="M-20 440H340" stroke-width="32"/>
-    <path d="M160 -20V640" stroke-width="60"/>
-  </g>
-
-  <!-- 5. Nawierzchnie WSZYSTKICH dróg na wierzchu (brak sztucznych szwów na skrzyżowaniach) -->
-  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M288 -20L280 242L270 440L264 640" stroke-width="13"/>
-    <path d="M64 440L44 640" stroke-width="13"/>
+  <!-- Obramowania dróg (Google Maps grey casing) -->
+  <g fill="none" stroke="#bfc7d0" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M288 -20L280 242L270 440L264 640" stroke-width="15"/>
+    <path d="M64 440L44 640" stroke-width="15"/>
     <path d="M-20 342H160" stroke-width="15"/>
     <path d="M-20 242H340" stroke-width="24"/>
-    <path d="M-20 440H340" stroke-width="26"/>
-    <path d="M160 -20V640" stroke-width="54"/>
+    <path d="M-20 440H340" stroke-width="24"/>
+    <path d="M160 -20V640" stroke-width="56"/>
   </g>
 
-  <!-- 6. Oznakowanie poziome (tylko między skrzyżowaniami) i przejścia dla pieszych -->
-  <g fill="none" stroke="#e2e6ea">
-    <path d="M160 -10V218 M160 266V414 M160 466V630" stroke-dasharray="8 8" stroke-width="1.8"/>
-    <path d="M138 223H182 M138 261H182 M138 420H182 M138 460H182" stroke-dasharray="3.5 3.5" stroke-width="2.4"/>
+  <!-- Nawierzchnie dróg (dokładny szary odcień Google Maps) -->
+  <g fill="none" stroke="#dde2e7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M288 -20L280 242L270 440L264 640" stroke-width="12"/>
+    <path d="M64 440L44 640" stroke-width="12"/>
+    <path d="M-20 342H160" stroke-width="12"/>
+    <path d="M-20 242H340" stroke-width="21"/>
+    <path d="M-20 440H340" stroke-width="21"/>
+  </g>
+  <path d="M160 -20V640" fill="none" stroke="#cfd6de" stroke-linecap="round" stroke-width="52"/>
+
+  <!-- Oś jezdni (wyraźny podział na 2 pasy ruchu między skrzyżowaniami) -->
+  <g fill="none" stroke="#eef1f4" stroke-dasharray="8 8" stroke-width="1.6">
+    <path d="M160 -10V226"/>
+    <path d="M160 258V424"/>
+    <path d="M160 456V630"/>
   </g>
 
-  <!-- 7. Natężenie ruchu jak w nawigacji Google Maps: wyłącznie wzdłuż głównej trasy -->
-  <g fill="none" stroke-linecap="round" stroke-width="3.6">
-    <path d="M181 300V382" stroke="#fbbc04"/>
-    <path d="M181 382V630" stroke="#34a853"/>
+  <!-- Nazwy ulic i parku (Poznań) -->
+  <text x="10" y="210" fill="#2d7d46" font-family="Roboto,Arial,sans-serif" font-size="7.6" font-weight="500">Park Marcinkowskiego</text>
+  <g fill="#5f6368" font-family="Roboto,Arial,sans-serif" font-size="7.4" font-weight="500" style="paint-order:stroke;stroke:#dde2e7;stroke-width:2.5px;stroke-linejoin:round">
+    <text x="12" y="244.6">Powstańców Wielkopolskich</text>
+    <text x="16" y="344.6">Taylora</text>
+    <text x="10" y="442.6">Królowej Jadwigi</text>
+    <text transform="translate(194 316) rotate(-90)" text-anchor="middle" style="paint-order:stroke;stroke:#f1f3f4;stroke-width:2.6px">Aleja Niepodległości</text>
   </g>
 
-  <!-- Aktywna niebieska trasa nawigacji przed kierowcą (skracana płynnie w miarę jazdy) -->
-  <line id="uxRouteCasing" x1="174" y1="385" x2="174" y2="-10" stroke="#1967d2" stroke-linecap="round" stroke-width="11.5"/>
-  <line id="uxRouteFill" x1="174" y1="385" x2="174" y2="-10" stroke="#4285f4" stroke-linecap="round" stroke-width="7.5"/>
-  <path d="M174 268V248" stroke="#fbbc04" stroke-linecap="round" stroke-width="4.2"/>
-  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".88" stroke-width="1.5">
-    <path d="M171 224L174 219.5L177 224"/>
-    <path d="M171 198L174 193.5L177 198"/>
-  </g>
+  <!-- Aktywna trasa nawigacji przed kierowcą (prawy pas, skracana płynnie w miarę jazdy) -->
+  <line id="uxRouteCasing" x1="173" y1="368" x2="173" y2="-10" stroke="#1a5ccf" stroke-linecap="round" stroke-width="14"/>
+  <line id="uxRouteFill" x1="173" y1="368" x2="173" y2="-10" stroke="#4285f4" stroke-linecap="round" stroke-width="10"/>
 
-  <!-- 8. Realne nazwy ulic i parku (Poznań, al. Niepodległości) -->
-  <text x="12" y="213" fill="#2e7d47" font-family="Inter,Arial,sans-serif" font-size="7.6" font-weight="750" style="paint-order:stroke;stroke:#ceead6;stroke-width:2.5px">Park Marcinkowskiego</text>
-  <g fill="#5f6368" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" style="paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round">
-    <text x="10" y="245">ul. Powstańców Wlkp.</text>
-    <text x="16" y="345">ul. Taylora</text>
-    <text x="10" y="443">ul. Królowej Jadwigi</text>
-    <text transform="translate(148 390) rotate(-90)" text-anchor="middle">al. Niepodległości</text>
-  </g>
-
-  <!-- 9. Korytarz zbliżania między karetką a kierowcą (pojawia się z alertem i znika przy minięciu) -->
-  <g id="uxCorridorGroup" opacity="0">
-    <line id="uxCorridorGlowLine" x1="174" y1="522" x2="174" y2="390" stroke="#ff3b5c" stroke-linecap="round" stroke-opacity=".18" stroke-width="10"/>
-    <line id="uxCorridorFlowLine" class="ux-flow-line" x1="174" y1="522" x2="174" y2="390" stroke="#ff4e68" stroke-linecap="round" stroke-width="2.5"/>
-  </g>
-
-  <!-- Pozycja kierowcy (etykieta TY pojawia się dopiero wraz z alertem karetki) -->
-  <g id="uxDriverGroup" transform="translate(174 385)">
-    <path d="M-20 -32L0 0L20 -32Z" fill="url(#uxHeadingCone)"/>
+  <!-- Pozycja kierowcy: niebieska strzałka nawigacji (prawy pas x=173) -->
+  <g id="uxDriverGroup" transform="translate(173 368)">
     <g filter="url(#uxSoftShadow)">
-      <circle cx="0" cy="0" r="12.5" fill="#ffffff"/>
-      <path d="M0 -8L6.5 6.5L0 3.4L-6.5 6.5Z" fill="#1a73e8" stroke="#1557b0" stroke-linejoin="round" stroke-width="1.1"/>
+      <path d="M0 -13L10.5 10L0 5L-10.5 10Z" fill="#1a73e8" stroke="#ffffff" stroke-linejoin="round" stroke-width="2.6"/>
     </g>
-    <g id="uxDriverLabel" opacity="0" filter="url(#uxSoftShadow)" transform="translate(18 -14)">
-      <path d="M0 14L-5 10.5V17.5Z" fill="#173344"/>
-      <rect width="44" height="28" rx="14" fill="#173344"/>
-      <text x="22" y="18.2" fill="#ffffff" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="850" text-anchor="middle">TY</text>
+    <g id="uxDriverLabel" opacity="0" filter="url(#uxSoftShadow)" transform="translate(18 -11)">
+      <rect width="32" height="22" rx="11" fill="#ffffff"/>
+      <text x="16" y="14.8" fill="#202124" font-family="Roboto,Arial,sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">Ty</text>
     </g>
   </g>
 
-  <!-- Zbliżająca się i wyprzedzająca karetka na sygnałach -->
-  <g id="uxAmbApproach" opacity="0" transform="translate(174 522)">
-    <path d="M-13 -36L0 -10L13 -36Z" fill="url(#uxAmbBeam)"/>
-    <circle class="ux-pulse-ring" cx="0" cy="0" r="20" fill="#ff3b5c" fill-opacity=".26"/>
-    <g filter="url(#uxSoftShadow)">
-      <rect x="-9" y="-15.5" width="18" height="31" rx="4.8" fill="#ffffff" stroke="#3b5360" stroke-width="1.5"/>
-      <path d="M-6.2 -9.4C-6.2 -11.4 -4.5 -12.6 -2.6 -12.6H2.6C4.5 -12.6 6.2 -11.4 6.2 -9.4L5.5 -5.8H-5.5Z" fill="#63b3dc"/>
-      <rect x="-7.5" y="11" width="15" height="2.4" rx="1.1" fill="#e63952"/>
-      <rect x="-4.4" y=".8" width="8.8" height="8.8" rx="1.8" fill="#ffebee"/>
-      <path d="M0 2.6V7.8M-2.6 5.2H2.6" stroke="#e63952" stroke-linecap="round" stroke-width="1.8"/>
-      <rect x="-6.2" y="-4.8" width="5.8" height="3" rx="1.2" fill="#ff2e4c" class="ux-beacon-red"/>
-      <rect x=".4" y="-4.8" width="5.8" height="3" rx="1.2" fill="#1e88ff" class="ux-beacon-blue"/>
-    </g>
-    <!-- Wyraźna, większa kapsułka z odległością (znika przed minięciem) -->
-    <g id="uxMapAmbPill" filter="url(#uxSoftShadow)" transform="translate(18 -14.5)">
-      <path d="M0 14.5L-5.5 10.5V18.5Z" fill="#d93025"/>
-      <rect width="80" height="29" rx="14.5" fill="#d93025"/>
-      <text id="uxMapAmbDist" x="40" y="19" fill="#ffffff" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="850" text-anchor="middle">400 m ↑</text>
+  <!-- Karetka na sygnałach (obraca się o 180° w scenariuszu z naprzeciwka i jedzie lewym pasem x=147) -->
+  <g id="uxAmbApproach" opacity="0" transform="translate(173 522)">
+    <g id="uxAmbOrient">
+      <circle class="ux-pulse-ring" cx="0" cy="0" r="18" fill="#d93025" fill-opacity=".22"/>
+      <g filter="url(#uxSoftShadow)">
+        <rect x="-9" y="-15.5" width="18" height="31" rx="4.8" fill="#ffffff" stroke="#80868b" stroke-width="1.1"/>
+        <path d="M-6.2 -9.4C-6.2 -11.4 -4.5 -12.6 -2.6 -12.6H2.6C4.5 -12.6 6.2 -11.4 6.2 -9.4L5.5 -5.8H-5.5Z" fill="#8ab4f8"/>
+        <rect x="-7.5" y="11" width="15" height="2.4" rx="1.1" fill="#d93025"/>
+        <path d="M0 2.6V7.8M-2.6 5.2H2.6" stroke="#d93025" stroke-linecap="round" stroke-width="1.8"/>
+        <rect x="-6.2" y="-4.8" width="5.8" height="3" rx="1.2" fill="#ea4335" class="ux-beacon-red"/>
+        <rect x=".4" y="-4.8" width="5.8" height="3" rx="1.2" fill="#4285f4" class="ux-beacon-blue"/>
+      </g>
     </g>
   </g>
 </svg>
@@ -421,69 +374,68 @@ header .store-badge img {
 
 <div class="ux-gmaps-nav" aria-hidden="true">
   <span class="ux-gmaps-turn">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5l6.5 6.6-1.6 1.6-3.75-3.8V20.5h-2.3V7.9L7.1 11.7 5.5 10.1z"/></svg>
+    <small id="uxNavDist">460 m</small>
   </span>
   <div class="ux-gmaps-nav-copy">
-    <strong id="uxNavDist">460 m</strong>
-    <small>ul. Św. Marcin</small>
+    <span>kierunek:</span>
+    <strong>Święty Marcin</strong>
   </div>
-  <span class="ux-gmaps-lanes" aria-hidden="true">
-    <span>↑</span><span class="active">↑</span>
-  </span>
 </div>
 
 <div class="ux-map-alert is-hidden" id="uxAlertCard">
   <span class="ux-map-icon-wrap">
     <svg class="ux-map-icon-amb" aria-label="Sygnał pojazdu uprzywilejowanego" role="img" viewBox="0 0 36 36" fill="none">
-      <g class="ux-siren-rays" stroke="#d93025" stroke-width="2.4" stroke-linecap="round">
-        <path d="M18 5V8.2"/>
-        <path d="M8.6 9.2L10.9 11.5"/>
-        <path d="M27.4 9.2L25.1 11.5"/>
-        <path d="M4.6 18.2H7.8"/>
-        <path d="M28.2 18.2H31.4"/>
+      <g class="ux-siren-rays" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round">
+        <path d="M18 4V7.2"/>
+        <path d="M8.6 8.2L10.9 10.5"/>
+        <path d="M27.4 8.2L25.1 10.5"/>
+        <path d="M4.6 17.2H7.8"/>
+        <path d="M28.2 17.2H31.4"/>
       </g>
-      <path d="M11 25.5V18a7 7 0 0 1 14 0v7.5H11Z" fill="#d93025"/>
-      <path d="M14.3 18.4a3.7 3.7 0 0 1 2.7-3.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".9"/>
-      <rect x="8.5" y="25.5" width="19" height="4.2" rx="2" fill="#3c4043"/>
+      <path d="M11 25V17.5a7 7 0 0 1 14 0V25H11Z" fill="#ffffff"/>
+      <rect x="8.5" y="25.5" width="19" height="4.2" rx="2" fill="#ffffff"/>
     </svg>
-    <svg class="ux-map-icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+    <svg class="ux-map-icon-check" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.6 14.2L6.2 12l1.5-1.5 2.7 2.7 5.9-5.9 1.5 1.5-7.4 7.4z"/></svg>
   </span>
   <div class="ux-map-copy">
-    <span class="ux-map-kicker"><img alt="" src="IOIO_AppIcon_1024x1024.png"/><span id="uxAlertKicker">ioio · Alert</span></span>
-    <strong id="uxAlertTitle">Karetka za Tobą</strong>
-    <span class="ux-map-eta" id="uxAlertEta">Zbliża się · ok.&#160;27&#160;s</span>
+    <span class="ux-map-kicker"><img alt="" src="IOIO_AppIcon_1024x1024.png"/><span id="uxAlertKicker">ioio</span></span>
+    <strong id="uxAlertTitle">Karetka z tyłu</strong>
+    <span class="ux-map-eta" id="uxAlertEta">400 m · ok.&#160;27&#160;s</span>
   </div>
-  <div class="ux-map-dist">
-    <strong id="uxAlertDist">400</strong>
-    <span>m</span>
-    <span aria-hidden="true" class="ux-map-clear-badge">✓</span>
-  </div>
-  <div aria-hidden="true" class="ux-map-progress"><div class="ux-map-progress-fill" id="uxAlertProgress"></div></div>
 </div>
 
 <div aria-hidden="true" class="ux-speed-limit">50</div>
 
 <div class="ux-gmaps-fab-stack" aria-hidden="true">
   <span class="ux-gmaps-fab">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#dadce0" stroke-width="1.5"/><polygon points="12,5.5 14.3,12 12,11 9.7,12" fill="#ea4335"/><polygon points="12,18.5 14.3,12 12,13 9.7,12" fill="#9aa0a6"/></svg>
+    <svg width="20" height="20" viewBox="0 0 24 24"><polygon points="12,3 15,12 9,12" fill="#ea4335"/><polygon points="12,21 15,12 9,12" fill="#9aa0a6"/></svg>
   </span>
   <span class="ux-gmaps-fab">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+  </span>
+  <span class="ux-gmaps-fab">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+  </span>
+  <span class="ux-gmaps-fab">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f29900" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.5L21.5 20h-19z"/><path d="M12 10v6M9 13h6"/></svg>
   </span>
 </div>
 
 <div class="ux-gmaps-bar" aria-hidden="true">
   <span class="ux-gmaps-btn">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    <svg width="22" height="22" viewBox="0 0 24 24"><defs><linearGradient id="uxGemini" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285f4"/><stop offset="1" stop-color="#1a5ccf"/></linearGradient></defs><path d="M12 2c.6 5.3 4.7 9.4 10 10-5.3.6-9.4 4.7-10 10-.6-5.3-4.7-9.4-10-10 5.3-.6 9.4-4.7 10-10z" fill="url(#uxGemini)"/></svg>
   </span>
   <div class="ux-gmaps-eta"><strong id="uxTripEta">12 min</strong><small id="uxTripMeta">4,8 km · 9:53</small></div>
-  <span class="ux-gmaps-btn">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19V7l4-3 4 3v12"/><path d="M14 10l4-2v11"/><circle cx="10" cy="13" r="1.5" fill="currentColor" stroke="none"/></svg>
-  </span>
+  <span class="ux-gmaps-end">Zakończ</span>
 </div>
 </div>
 <div aria-hidden="true" class="ux-device-home"></div>
 </div>
+</div>
+<div aria-label="Wybierz scenariusz wizualizacji" class="ux-scenario-tabs" role="group">
+  <button aria-pressed="true" class="ux-scenario-tab" data-scenario="rear" type="button">Karetka z tyłu</button>
+  <button aria-pressed="false" class="ux-scenario-tab" data-scenario="front" type="button">Karetka z naprzeciwka</button>
 </div>
 </div></div></section>
 <section class="block problem" id="problem"><div class="wrap"><div class="section-head"><div class="eyebrow">Znasz tę sytuację?</div><h2>Syrena coraz głośniejsza. A Ty nadal nie wiesz, co zrobić.</h2><p>Słyszysz syrenę, ale nie wiesz, skąd nadjeżdża pojazd. Patrzysz w lusterka, rozglądasz się i obserwujesz innych kierowców. Nie wiesz, czy jechać dalej, zwolnić, czy zmienić pas. A syrena jest coraz głośniejsza.</p></div><div class="problem-grid"><article class="panel"><div aria-hidden="true" class="problem-icon">01 / WYZWANIE</div><h3>Co dzieje się dziś?</h3><p>W kilka sekund próbujesz odpowiedzieć na wiele pytań:</p><ul><li>Skąd nadjeżdża pojazd i jak daleko jest?</li><li>Czy to jeden pojazd, czy kilka?</li><li>Czy porusza się Twoim pasem?</li><li>Czy wyminie Cię z lewej, czy z prawej strony?</li><li>Czy za chwilę zmieni trasę?</li></ul></article><article class="panel answer"><div aria-hidden="true" class="problem-icon">02 / ROZWIĄZANIE</div><h3>Wyobraź sobie, że wiesz wcześniej.</h3><p>Wyobraź sobie, że dowiadujesz się o nadjeżdżającej karetce, zanim jeszcze ją zobaczysz lub usłyszysz. Wiesz, z której strony nadjeżdża, i masz więcej czasu, by bezpiecznie zrobić jej miejsce.</p><p>Wcześniejsze ostrzeżenie pomaga uniknąć nerwowych manewrów — gwałtownego hamowania, nagłej zmiany pasa i sytuacji, w których łatwo o kolizję lub uszkodzenie samochodu.</p><p><strong>Ty reagujesz bezpieczniej. Służby mają większą szansę dotrzeć na czas.</strong></p></article></div></div></section>
@@ -665,18 +617,13 @@ header .store-badge img {
       }
     });
 
-    // Naturalna sekwencja 1:1 w ruchu (~29 km/h vs karetka ~83 km/h):
-    // 1) czysta nawigacja Google Maps (bez alertu, karetki i etykiety TY),
-    // 2) po chwili pojawia się alert ioio (400 m · ok. 27 s), karetka i etykieta TY,
-    // 3) wszystkie dystanse (górny pasek, dolne 4,8 km -> 4,5 km, czas 12 -> 11 min i 400 m -> 0 m) maleją proporcjonalnie 1:1,
-    // 4) po minięciu wyskakuje zielone potwierdzenie i po kilku sekundach baner oraz TY znikają.
+    // Dwa przełączane scenariusze 1:1 w ruchu:
+    // 1) 'rear'  — karetka nadjeżdża z tyłu Twoim pasem (x=173, przodem w górę)
+    // 2) 'front' — karetka nadjeżdża z naprzeciwka przeciwległym pasem (x=147, przodem w dół ku Tobie)
     const deviceEl = document.getElementById('uxDevice');
     const alertCardEl = document.getElementById('uxAlertCard');
-    const alertKickerEl = document.getElementById('uxAlertKicker');
     const alertTitleEl = document.getElementById('uxAlertTitle');
-    const alertDistEl = document.getElementById('uxAlertDist');
     const alertEtaEl = document.getElementById('uxAlertEta');
-    const alertProgressEl = document.getElementById('uxAlertProgress');
     const clockEl = document.getElementById('uxClock');
     const navDistEl = document.getElementById('uxNavDist');
     const tripEtaEl = document.getElementById('uxTripEta');
@@ -686,51 +633,89 @@ header .store-badge img {
     const driverGroupEl = document.getElementById('uxDriverGroup');
     const driverLabelEl = document.getElementById('uxDriverLabel');
     const ambEl = document.getElementById('uxAmbApproach');
-    const mapAmbPillEl = document.getElementById('uxMapAmbPill');
-    const mapAmbDistEl = document.getElementById('uxMapAmbDist');
-    const corridorGroupEl = document.getElementById('uxCorridorGroup');
-    const corridorGlowEl = document.getElementById('uxCorridorGlowLine');
-    const corridorFlowEl = document.getElementById('uxCorridorFlowLine');
+    const ambOrientEl = document.getElementById('uxAmbOrient');
+    const scenarioButtons = [...document.querySelectorAll('[data-scenario]')];
 
-    if (alertCardEl && ambEl && driverGroupEl && alertDistEl && alertEtaEl && mapAmbDistEl) {
-      const laneX = 174;
-      const driverStartY = 385;
-      const pxPerMeter = 0.36;
-      const navStartMeters = 460;
-      const tripStartMeters = 4840; // wyświetla 4,8 km i proporcjonalnie spada do 4,5 km
-      const driverSpeedMps = 8.0;   // ~29 km/h
-      const ambSpeedMps = 23.0;     // ~83 km/h
-      const closingSpeedMps = ambSpeedMps - driverSpeedMps; // 15.0 m/s -> 1:1 sekundy
-      const startGap = 400;         // 400 m / 15 m/s = 26.7 s realnego czasu
-      const introSec = 2.5;         // najpierw sama czysta nawigacja
-      const pillGoneSec = introSec + (startGap - 65) / closingSpeedMps; // moment zniknięcia etykiety dystansu na mapie (~24.83 s)
-      const passSec = introSec + startGap / closingSpeedMps; // ~29.17 s
-      const clearBannerSec = passSec + 1.0; // ~30.17 s (karetka minęła -> zielony baner)
-      const dismissSec = clearBannerSec + 4.0; // ~34.17 s (baner i TY znikają)
-      const minuteTickSec = 14.0;   // zegar 9:41 -> 9:42 oraz ETA 12 min -> 11 min (przyjazd 9:53)
-      const totalSec = 36.8;
+    if (alertCardEl && ambEl && driverGroupEl && alertEtaEl) {
+      const scenarios = {
+        rear: {
+          driverX: 173,
+          ambX: 173,
+          ambRotate: 0,
+          direction: 1,         // +1 = za kierowcą (większe Y), zbliża się w górę
+          driverStartY: 368,
+          pxPerMeter: 0.36,
+          navStartMeters: 460,
+          tripStartMeters: 4840,
+          driverSpeedMps: 8.0,  // ~29 km/h
+          closingSpeedMps: 15.0,// karetka ~83 km/h - 29 km/h = 15 m/s
+          startGap: 400,        // 400 m / 15 m/s = ok. 27 s
+          shortBuzzGap: 65,
+          introSec: 2.5,
+          minuteTickSec: 14.0,
+          alertTitle: 'Karetka z tyłu',
+          departStartGap: -55,
+          departEndGap: -90,
+          reducedMotionT: 10.0
+        },
+        front: {
+          driverX: 173,
+          ambX: 147,            // przeciwległy pas (po lewej)
+          ambRotate: 180,       // przodem do kierowcy (w dół)
+          direction: -1,        // -1 = przed kierowcą (mniejsze Y), jedzie w dół ku kierowcy
+          driverStartY: 430,
+          pxPerMeter: 0.44,
+          navStartMeters: 460,
+          tripStartMeters: 4840,
+          driverSpeedMps: 7.0,  // ~25 km/h
+          closingSpeedMps: 25.0,// 25 km/h + karetka ~65 km/h = 25 m/s
+          startGap: 450,        // 450 m / 25 m/s = ok. 18 s
+          shortBuzzGap: 80,
+          introSec: 2.5,
+          minuteTickSec: 12.0,
+          alertTitle: 'Karetka z naprzeciwka',
+          departStartGap: -95,
+          departEndGap: -165,
+          reducedMotionT: 8.0
+        }
+      };
+
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let activeKey = 'rear';
+      let startTime = null;
+      let timeOffsetSec = 0;
 
       function clamp01(v) { return Math.max(0, Math.min(1, v)); }
 
-      function renderScene(tSec) {
-        const loopFade = tSec < 0.4 ? clamp01(tSec / 0.4) : (tSec > totalSec - 0.4 ? clamp01((totalSec - tSec) / 0.4) : 1);
-        const driverMovedM = tSec * driverSpeedMps;
-        const driverY = driverStartY - driverMovedM * pxPerMeter;
+      function getTiming(cfg) {
+        const passSec = cfg.introSec + cfg.startGap / cfg.closingSpeedMps;
+        const shortBuzzSec = cfg.introSec + (cfg.startGap - cfg.shortBuzzGap) / cfg.closingSpeedMps;
+        const clearBannerSec = passSec + 0.9;
+        const dismissSec = clearBannerSec + 4.0;
+        const totalSec = dismissSec + 2.6;
+        return { passSec, shortBuzzSec, clearBannerSec, dismissSec, totalSec };
+      }
 
-        driverGroupEl.setAttribute('transform', 'translate(' + laneX + ' ' + driverY.toFixed(1) + ')');
+      function renderScene(tSec) {
+        const cfg = scenarios[activeKey];
+        const { shortBuzzSec, clearBannerSec, dismissSec, totalSec } = getTiming(cfg);
+
+        const loopFade = tSec < 0.4 ? clamp01(tSec / 0.4) : (tSec > totalSec - 0.4 ? clamp01((totalSec - tSec) / 0.4) : 1);
+        const driverMovedM = tSec * cfg.driverSpeedMps;
+        const driverY = cfg.driverStartY - driverMovedM * cfg.pxPerMeter;
+
+        driverGroupEl.setAttribute('transform', 'translate(' + cfg.driverX + ' ' + driverY.toFixed(1) + ')');
         driverGroupEl.setAttribute('opacity', loopFade.toFixed(3));
 
-        // Wszystkie wskaźniki podróży aktualizowane proporcjonalnie do przejechanego dystansu.
         if (navDistEl) {
-          const navRemaining = Math.max(50, Math.round((navStartMeters - driverMovedM) / 10) * 10);
+          const navRemaining = Math.max(50, Math.round((cfg.navStartMeters - driverMovedM) / 10) * 10);
           navDistEl.textContent = navRemaining + ' m';
         }
-        const minutePassed = tSec >= minuteTickSec;
+        const minutePassed = tSec >= cfg.minuteTickSec;
         if (clockEl) clockEl.textContent = minutePassed ? '9:42' : '9:41';
         if (tripEtaEl) tripEtaEl.textContent = minutePassed ? '11 min' : '12 min';
         if (tripMetaEl) {
-          const remainingKm = Math.max(0.1, (tripStartMeters - driverMovedM) / 1000).toFixed(1).replace('.', ',');
+          const remainingKm = Math.max(0.1, (cfg.tripStartMeters - driverMovedM) / 1000).toFixed(1).replace('.', ',');
           tripMetaEl.textContent = remainingKm + ' km · 9:53';
         }
         if (routeCasingEl && routeFillEl) {
@@ -739,10 +724,10 @@ header .store-badge img {
           routeFillEl.setAttribute('y1', dyStr);
         }
 
-        const alertActive = tSec >= introSec && tSec < dismissSec;
+        const alertActive = tSec >= cfg.introSec && tSec < dismissSec;
         const isClear = tSec >= clearBannerSec;
-        const isBuzzing = !reducedMotion && tSec >= introSec && tSec < introSec + 2.25;
-        const isShortBuzz = !reducedMotion && tSec >= pillGoneSec && tSec < pillGoneSec + 0.68;
+        const isBuzzing = !reducedMotion && tSec >= cfg.introSec && tSec < cfg.introSec + 2.25;
+        const isShortBuzz = !reducedMotion && tSec >= shortBuzzSec && tSec < shortBuzzSec + 0.68;
         alertCardEl.classList.toggle('is-hidden', !alertActive);
         alertCardEl.classList.toggle('is-clear', isClear);
         alertCardEl.classList.toggle('is-arriving', isBuzzing);
@@ -752,76 +737,71 @@ header .store-badge img {
           deviceEl.classList.toggle('is-vibrating-short', isShortBuzz);
         }
 
-        // Etykieta TY pojawia się dopiero wraz z alertem i znika razem z nim.
         if (driverLabelEl) {
-          const labelIn = clamp01((tSec - introSec) / 0.45);
+          const labelIn = clamp01((tSec - cfg.introSec) / 0.45);
           const labelOut = tSec > dismissSec - 0.45 ? clamp01((dismissSec - tSec) / 0.45) : 1;
-          const labelOpacity = tSec < introSec || tSec >= dismissSec ? 0 : labelIn * labelOut;
+          const labelOpacity = tSec < cfg.introSec || tSec >= dismissSec ? 0 : labelIn * labelOut;
           driverLabelEl.setAttribute('opacity', labelOpacity.toFixed(3));
         }
 
-        if (tSec < introSec) {
+        if (ambOrientEl) {
+          ambOrientEl.setAttribute('transform', cfg.ambRotate ? 'rotate(' + cfg.ambRotate + ')' : '');
+        }
+
+        if (tSec < cfg.introSec) {
           ambEl.setAttribute('opacity', '0');
-          if (corridorGroupEl) corridorGroupEl.setAttribute('opacity', '0');
           return;
         }
 
-        const sinceAlertSec = tSec - introSec;
-        const gapM = startGap - sinceAlertSec * closingSpeedMps;
-        const ambY = driverY + gapM * pxPerMeter;
+        const sinceAlertSec = tSec - cfg.introSec;
+        const gapM = cfg.startGap - sinceAlertSec * cfg.closingSpeedMps;
+        const ambY = driverY + cfg.direction * gapM * cfg.pxPerMeter;
 
         const enterFade = clamp01(sinceAlertSec / 0.6);
-        const departFade = gapM < -55 ? clamp01((gapM + 90) / 35) : 1;
+        const departFade = gapM < cfg.departStartGap
+          ? clamp01((gapM - cfg.departEndGap) / (cfg.departStartGap - cfg.departEndGap))
+          : 1;
         const ambOpacity = enterFade * departFade;
 
-        ambEl.setAttribute('transform', 'translate(' + laneX + ' ' + ambY.toFixed(1) + ')');
+        ambEl.setAttribute('transform', 'translate(' + cfg.ambX + ' ' + ambY.toFixed(1) + ')');
         ambEl.setAttribute('opacity', ambOpacity.toFixed(3));
 
-        if (mapAmbPillEl) {
-          const pillFade = clamp01((gapM - 65) / 30);
-          mapAmbPillEl.setAttribute('opacity', pillFade.toFixed(3));
-        }
-
-        if (corridorGlowEl && corridorFlowEl && corridorGroupEl) {
-          const corridorFade = clamp01((gapM - 12) / 40) * ambOpacity;
-          const ayStr = ambY.toFixed(1);
-          const dyStr = (driverY + 12).toFixed(1);
-          corridorGlowEl.setAttribute('x1', String(laneX));
-          corridorGlowEl.setAttribute('y1', ayStr);
-          corridorGlowEl.setAttribute('x2', String(laneX));
-          corridorGlowEl.setAttribute('y2', dyStr);
-          corridorFlowEl.setAttribute('x1', String(laneX));
-          corridorFlowEl.setAttribute('y1', ayStr);
-          corridorFlowEl.setAttribute('x2', String(laneX));
-          corridorFlowEl.setAttribute('y2', dyStr);
-          corridorGroupEl.setAttribute('opacity', corridorFade.toFixed(3));
-        }
-
         if (isClear) {
-          if (alertKickerEl) alertKickerEl.textContent = 'ioio · Droga wolna';
-          if (alertTitleEl) alertTitleEl.textContent = 'Karetka przejechała';
-          alertEtaEl.textContent = 'Możesz spokojnie jechać dalej';
+          if (alertTitleEl) alertTitleEl.textContent = 'Karetka minęła';
+          alertEtaEl.textContent = 'Możesz jechać dalej';
         } else {
           const clampedGap = Math.max(0, gapM);
           const displayDist = Math.round(clampedGap / 5) * 5;
-          const etaSec = Math.max(1, Math.round(clampedGap / closingSpeedMps));
-          const progress = clamp01((startGap - clampedGap) / startGap);
+          const etaSec = Math.max(1, Math.round(clampedGap / cfg.closingSpeedMps));
 
-          if (alertKickerEl) alertKickerEl.textContent = 'ioio · Alert';
-          if (alertTitleEl) alertTitleEl.textContent = 'Karetka za Tobą';
-          alertDistEl.textContent = String(displayDist);
-          mapAmbDistEl.textContent = displayDist + ' m ↑';
-          if (alertProgressEl) alertProgressEl.style.width = (10 + progress * 90).toFixed(1) + '%';
-          alertEtaEl.textContent = 'Zbliża się · ok.\u00a0' + etaSec + '\u00a0s';
+          if (alertTitleEl) alertTitleEl.textContent = cfg.alertTitle;
+          alertEtaEl.textContent = displayDist + ' m · ok.\u00a0' + etaSec + '\u00a0s';
         }
       }
 
+      function selectScenario(key, userTriggered) {
+        if (!scenarios[key]) return;
+        activeKey = key;
+        scenarioButtons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.scenario === key)));
+        if (deviceEl) {
+          deviceEl.classList.remove('is-vibrating', 'is-vibrating-short');
+        }
+        alertCardEl.classList.remove('is-arriving', 'is-pulse-short');
+        startTime = null;
+        timeOffsetSec = userTriggered ? 1.5 : 0;
+        if (reducedMotion) renderScene(scenarios[activeKey].reducedMotionT);
+      }
+
+      scenarioButtons.forEach(btn => {
+        btn.addEventListener('click', () => selectScenario(btn.dataset.scenario, true));
+      });
+
       if (reducedMotion) {
-        renderScene(10.0);
+        renderScene(scenarios[activeKey].reducedMotionT);
       } else {
-        let startTime = null;
         function step(ts) {
-          if (startTime === null) startTime = ts;
+          if (startTime === null) startTime = ts - timeOffsetSec * 1000;
+          const { totalSec } = getTiming(scenarios[activeKey]);
           const tSec = ((ts - startTime) / 1000) % totalSec;
           renderScene(tSec);
           requestAnimationFrame(step);
