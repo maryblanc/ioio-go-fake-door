@@ -284,8 +284,8 @@ header .store-badge img {
     <rect x="200" y="466" width="54" height="84" rx="2"/>
   </g>
 
-  <!-- Zabudowa -->
-  <g fill="#e5e8eb" stroke="#d5dade" stroke-width="1" stroke-linejoin="round">
+  <!-- Zabudowa (jaśniejsza dla większego kontrastu z ciemniejszymi ulicami) -->
+  <g fill="#eceef0" stroke="#dfe3e6" stroke-width="1" stroke-linejoin="round">
     <path d="M12 268H54V320H12Z"/>
     <path d="M64 268H116V298H92V320H64Z"/>
     <path d="M12 360H116V392H56V412H12Z"/>
@@ -297,7 +297,7 @@ header .store-badge img {
   </g>
 
   <!-- Obramowania dróg (Google Maps grey casing) -->
-  <g fill="none" stroke="#bfc7d0" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#aeb7c2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M288 -20L280 242L270 440L264 640" stroke-width="15"/>
     <path d="M64 440L44 640" stroke-width="15"/>
     <path d="M-20 342H160" stroke-width="15"/>
@@ -306,18 +306,18 @@ header .store-badge img {
     <path d="M160 -20V640" stroke-width="56"/>
   </g>
 
-  <!-- Nawierzchnie dróg (dokładny szary odcień Google Maps) -->
-  <g fill="none" stroke="#dde2e7" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Nawierzchnie dróg (wyraźniejszy szary odcień Google Maps) -->
+  <g fill="none" stroke="#d5dce3" stroke-linecap="round" stroke-linejoin="round">
     <path d="M288 -20L280 242L270 440L264 640" stroke-width="12"/>
     <path d="M64 440L44 640" stroke-width="12"/>
     <path d="M-20 342H160" stroke-width="12"/>
     <path d="M-20 242H340" stroke-width="21"/>
     <path d="M-20 440H340" stroke-width="21"/>
   </g>
-  <path d="M160 -20V640" fill="none" stroke="#cfd6de" stroke-linecap="round" stroke-width="52"/>
+  <path d="M160 -20V640" fill="none" stroke="#c4cdd7" stroke-linecap="round" stroke-width="52"/>
 
   <!-- Oś jezdni (wyraźny podział na 2 pasy ruchu między skrzyżowaniami) -->
-  <g fill="none" stroke="#eef1f4" stroke-dasharray="8 8" stroke-width="1.6">
+  <g fill="none" stroke="#f6f8fa" stroke-dasharray="8 8" stroke-width="1.6">
     <path d="M160 -10V226"/>
     <path d="M160 258V424"/>
     <path d="M160 456V630"/>
@@ -325,7 +325,7 @@ header .store-badge img {
 
   <!-- Nazwy ulic i parku (Poznań) -->
   <text x="10" y="210" fill="#2d7d46" font-family="Roboto,Arial,sans-serif" font-size="7.6" font-weight="500">Park Marcinkowskiego</text>
-  <g fill="#5f6368" font-family="Roboto,Arial,sans-serif" font-size="7.4" font-weight="500" style="paint-order:stroke;stroke:#dde2e7;stroke-width:2.5px;stroke-linejoin:round">
+  <g fill="#4b5157" font-family="Roboto,Arial,sans-serif" font-size="7.4" font-weight="500" style="paint-order:stroke;stroke:#d5dce3;stroke-width:2.5px;stroke-linejoin:round">
     <text x="12" y="244.6">Powstańców Wielkopolskich</text>
     <text x="16" y="344.6">Taylora</text>
     <text x="10" y="442.6">Królowej Jadwigi</text>
@@ -335,6 +335,12 @@ header .store-badge img {
   <!-- Aktywna trasa nawigacji przed kierowcą (prawy pas, skracana płynnie w miarę jazdy) -->
   <line id="uxRouteCasing" x1="173" y1="368" x2="173" y2="-10" stroke="#1a5ccf" stroke-linecap="round" stroke-width="14"/>
   <line id="uxRouteFill" x1="173" y1="368" x2="173" y2="-10" stroke="#4285f4" stroke-linecap="round" stroke-width="10"/>
+
+  <!-- Przerywana czerwona linia zbliżania karetki (w obu wariantach) -->
+  <g id="uxCorridorGroup" opacity="0">
+    <line id="uxCorridorGlowLine" x1="173" y1="505" x2="173" y2="381" stroke="#d93025" stroke-linecap="round" stroke-opacity=".2" stroke-width="10"/>
+    <line id="uxCorridorFlowLine" class="ux-flow-line" x1="173" y1="505" x2="173" y2="381" stroke="#d93025" stroke-linecap="round" stroke-width="2.8"/>
+  </g>
 
   <!-- Pozycja kierowcy: niebieska strzałka nawigacji (prawy pas x=173) -->
   <g id="uxDriverGroup" transform="translate(173 368)">
@@ -634,6 +640,9 @@ header .store-badge img {
     const driverLabelEl = document.getElementById('uxDriverLabel');
     const ambEl = document.getElementById('uxAmbApproach');
     const ambOrientEl = document.getElementById('uxAmbOrient');
+    const corridorGroupEl = document.getElementById('uxCorridorGroup');
+    const corridorGlowEl = document.getElementById('uxCorridorGlowLine');
+    const corridorFlowEl = document.getElementById('uxCorridorFlowLine');
     const scenarioButtons = [...document.querySelectorAll('[data-scenario]')];
 
     if (alertCardEl && ambEl && driverGroupEl && alertEtaEl) {
@@ -750,6 +759,7 @@ header .store-badge img {
 
         if (tSec < cfg.introSec) {
           ambEl.setAttribute('opacity', '0');
+          if (corridorGroupEl) corridorGroupEl.setAttribute('opacity', '0');
           return;
         }
 
@@ -765,6 +775,22 @@ header .store-badge img {
 
         ambEl.setAttribute('transform', 'translate(' + cfg.ambX + ' ' + ambY.toFixed(1) + ')');
         ambEl.setAttribute('opacity', ambOpacity.toFixed(3));
+
+        if (corridorGlowEl && corridorFlowEl && corridorGroupEl) {
+          const corridorFade = clamp01((gapM - 12) / 40) * ambOpacity;
+          const xStr = String(cfg.ambX);
+          const ayStr = ambY.toFixed(1);
+          const targetY = (cfg.direction === 1 ? driverY + 13 : driverY).toFixed(1);
+          corridorGlowEl.setAttribute('x1', xStr);
+          corridorGlowEl.setAttribute('y1', ayStr);
+          corridorGlowEl.setAttribute('x2', xStr);
+          corridorGlowEl.setAttribute('y2', targetY);
+          corridorFlowEl.setAttribute('x1', xStr);
+          corridorFlowEl.setAttribute('y1', ayStr);
+          corridorFlowEl.setAttribute('x2', xStr);
+          corridorFlowEl.setAttribute('y2', targetY);
+          corridorGroupEl.setAttribute('opacity', corridorFade.toFixed(3));
+        }
 
         if (isClear) {
           if (alertTitleEl) alertTitleEl.textContent = 'Karetka minęła';
