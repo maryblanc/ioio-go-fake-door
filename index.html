@@ -336,10 +336,11 @@ header .store-badge img {
   <line id="uxRouteCasing" x1="173" y1="368" x2="173" y2="-10" stroke="#1a5ccf" stroke-linecap="round" stroke-width="14"/>
   <line id="uxRouteFill" x1="173" y1="368" x2="173" y2="-10" stroke="#4285f4" stroke-linecap="round" stroke-width="10"/>
 
-  <!-- Przerywana czerwona linia zbliżania karetki (w obu wariantach) -->
+  <!-- Przerywana czerwona linia zbliżania karetki (w wariancie z naprzeciwka zakończona grotem kierunku ↓) -->
   <g id="uxCorridorGroup" opacity="0">
-    <line id="uxCorridorGlowLine" x1="173" y1="505" x2="173" y2="381" stroke="#d93025" stroke-linecap="round" stroke-opacity=".2" stroke-width="10"/>
+    <line id="uxCorridorGlowLine" x1="173" y1="505" x2="173" y2="381" stroke="#d93025" stroke-linecap="round" stroke-opacity=".18" stroke-width="10"/>
     <line id="uxCorridorFlowLine" class="ux-flow-line" x1="173" y1="505" x2="173" y2="381" stroke="#d93025" stroke-linecap="round" stroke-width="2.8"/>
+    <path id="uxCorridorArrow" d="M-6 -6L0 1L6 -6" fill="none" stroke="#d93025" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
   </g>
 
   <!-- Pozycja kierowcy: niebieska strzałka nawigacji (prawy pas x=173) -->
@@ -643,6 +644,7 @@ header .store-badge img {
     const corridorGroupEl = document.getElementById('uxCorridorGroup');
     const corridorGlowEl = document.getElementById('uxCorridorGlowLine');
     const corridorFlowEl = document.getElementById('uxCorridorFlowLine');
+    const corridorArrowEl = document.getElementById('uxCorridorArrow');
     const scenarioButtons = [...document.querySelectorAll('[data-scenario]')];
 
     if (alertCardEl && ambEl && driverGroupEl && alertEtaEl) {
@@ -660,8 +662,8 @@ header .store-badge img {
           closingSpeedMps: 15.0,// karetka ~83 km/h - 29 km/h = 15 m/s
           startGap: 400,        // 400 m / 15 m/s = ok. 27 s
           shortBuzzGap: 65,
-          introSec: 2.5,
-          minuteTickSec: 14.0,
+          introSec: 1.5,
+          minuteTickSec: 13.0,
           alertTitle: 'Karetka z tyłu',
           departStartGap: -55,
           departEndGap: -90,
@@ -680,8 +682,8 @@ header .store-badge img {
           closingSpeedMps: 25.0,// 25 km/h + karetka ~65 km/h = 25 m/s
           startGap: 450,        // 450 m / 25 m/s = ok. 18 s
           shortBuzzGap: 80,
-          introSec: 2.5,
-          minuteTickSec: 12.0,
+          introSec: 1.5,
+          minuteTickSec: 11.0,
           alertTitle: 'Karetka z naprzeciwka',
           departStartGap: -95,
           departEndGap: -165,
@@ -777,18 +779,27 @@ header .store-badge img {
         ambEl.setAttribute('opacity', ambOpacity.toFixed(3));
 
         if (corridorGlowEl && corridorFlowEl && corridorGroupEl) {
-          const corridorFade = clamp01((gapM - 12) / 40) * ambOpacity;
+          const corridorFade = clamp01((gapM - 16) / 42) * ambOpacity;
           const xStr = String(cfg.ambX);
-          const ayStr = ambY.toFixed(1);
-          const targetY = (cfg.direction === 1 ? driverY + 13 : driverY).toFixed(1);
+          const startY = (ambY - cfg.direction * 15).toFixed(1);
+          const targetYNum = cfg.direction === 1 ? driverY + 14 : driverY - 8;
+          const targetY = targetYNum.toFixed(1);
           corridorGlowEl.setAttribute('x1', xStr);
-          corridorGlowEl.setAttribute('y1', ayStr);
+          corridorGlowEl.setAttribute('y1', startY);
           corridorGlowEl.setAttribute('x2', xStr);
           corridorGlowEl.setAttribute('y2', targetY);
           corridorFlowEl.setAttribute('x1', xStr);
-          corridorFlowEl.setAttribute('y1', ayStr);
+          corridorFlowEl.setAttribute('y1', startY);
           corridorFlowEl.setAttribute('x2', xStr);
           corridorFlowEl.setAttribute('y2', targetY);
+          if (corridorArrowEl) {
+            if (cfg.direction === -1) {
+              corridorArrowEl.setAttribute('transform', 'translate(' + cfg.ambX + ' ' + targetY + ')');
+              corridorArrowEl.setAttribute('opacity', '1');
+            } else {
+              corridorArrowEl.setAttribute('opacity', '0');
+            }
+          }
           corridorGroupEl.setAttribute('opacity', corridorFade.toFixed(3));
         }
 
@@ -814,7 +825,7 @@ header .store-badge img {
         }
         alertCardEl.classList.remove('is-arriving', 'is-pulse-short');
         startTime = null;
-        timeOffsetSec = userTriggered ? 1.5 : 0;
+        timeOffsetSec = userTriggered ? 0.6 : 0;
         if (reducedMotion) renderScene(scenarios[activeKey].reducedMotionT);
       }
 
